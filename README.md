@@ -7,8 +7,9 @@ from `pwa-template`: no build step and no dependencies.
 - **Projects:** Bodega (`Gekyzo/pwa-shopping-list`), Attire (`Gekyzo/pwa-wardrobe`), Compound
   (`Gekyzo/pwa-financial-calculator`), Rota (`Gekyzo/pwa-shifts`), Nexus (`Gekyzo/pwa-nexus`),
   Stash (`Gekyzo/pwa-lists`), Landlord
-  (`Gekyzo/pwa-landlord`), Tenant (`Gekyzo/pwa-tenant`), LearnSWE (`Gekyzo/pwa-learning-swe`) and
-  Routines (`Gekyzo/pwa-training-routines`) by default. Add, rename or remove projects in Settings.
+  (`Gekyzo/pwa-landlord`), Tenant (`Gekyzo/pwa-tenant`), LearnSWE (`Gekyzo/pwa-learning-swe`),
+  Routines (`Gekyzo/pwa-training-routines`) and Spinach (`Gekyzo/pwa-foodie`) by default. Add,
+  rename or remove projects in Settings.
 - **Roadmap:** the `##` and `###` sections of `ROADMAP.md`, with their `- **Title.** text` items.
 - **Actions:** add an item to a section you pick, edit it, move it to another section, or delete
   it. Each action is one commit on the default branch, such as `Add roadmap item: <title>`.

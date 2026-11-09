@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- `Gekyzo/pwa-foodie` joins the default projects as Spinach (PROJ-1). A stored list gets it once at the next start (PROJ-4).
 
 ## 0.1.22 - 2026-10-31
 
