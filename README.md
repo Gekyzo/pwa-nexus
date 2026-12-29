@@ -1,6 +1,6 @@
 # Nexus
 
-A phone app to manage the roadmaps of my projects. It reads the `ROADMAP.md` of each GitHub
+A phone app to manage the roadmaps of my projects and a private portfolio of my apps, projects and ideas. It reads the `ROADMAP.md` of each GitHub
 repository, and commits each change back from the phone. Plain HTML, CSS and ES modules, built
 from `pwa-template`: no build step and no dependencies.
 
@@ -18,6 +18,17 @@ from `pwa-template`: no build step and no dependencies.
   another item.
 
 The app changes only the lines of the item it acts on: every other byte of `ROADMAP.md` stays.
+
+## Personal portfolio
+
+**Portfolio** starts with a non-sensitive inventory of personal projects. Search it before adding a
+new idea; the editor shows entries in the same family or with similar names. Apps, projects and ideas
+are first-class entries. Portfolio data stays in this device's browser storage and never goes to
+GitHub. Use **Export catalog** and **Import catalog** in Portfolio to back it up or move it to
+another device. The roadmap backup in Settings is separate.
+
+The seed records broad purposes and local paths from the workspace. Review its entries before relying
+on them as a complete record. Private ideas can be imported from a separate local catalog backup.
 
 ## GitHub token
 

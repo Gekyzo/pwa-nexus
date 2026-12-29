@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta
+      name="theme-color"
+      content="#f4f3f1"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f0f0e"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>Hojas de ruta - Nexus</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="atlas.css" />
+  </head>
+  <body>
+    <svg
+      style="display: none"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Line icons on a 24×24 grid. The stroke comes from .icon in styles.css. -->
+      <symbol id="nx-icon-settings" viewBox="0 0 24 24">
+        <path
+          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="nx-icon-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5" />
+      </symbol>
+      <symbol id="nx-icon-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l2.5 2.5 5.5-5.5" />
+      </symbol>
+      <symbol id="nx-icon-download" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7.5v9M8 12.5l4 4 4-4" />
+      </symbol>
+      <symbol id="nx-icon-offline" viewBox="0 0 24 24">
+        <path
+          d="M8.5 7.6A6 6 0 0 1 17.6 11 4 4 0 0 1 19.3 18M16 18H7a4.5 4.5 0 0 1-1.3-8.8M3 3l18 18"
+        />
+      </symbol>
+      <symbol id="nx-icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="nx-icon-trash" viewBox="0 0 24 24">
+        <path
+          d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"
+        />
+      </symbol>
+      <symbol id="nx-icon-bulb" viewBox="0 0 24 24">
+        <path
+          d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"
+        />
+      </symbol>
+      <symbol id="nx-icon-portfolio" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </symbol>
+      <symbol id="nx-icon-note" viewBox="0 0 24 24">
+        <path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5" />
+      </symbol>
+    </svg>
+    <aside id="rail">
+      <div class="brand">
+        <b class="brandmark" aria-hidden="true">⌁</b>Nexus<span class="branddot"
+          >.</span
+        >
+      </div>
+      <div class="rail-group" data-copy="workspace">Workspace</div>
+      <div id="nav-slot"></div>
+      <div class="rail-foot">
+        <span class="statusdot"></span
+        ><span data-copy="personal">Personal workspace</span>
+      </div>
+    </aside>
+    <div id="frame">
+      <div class="topline">
+        <span
+          ><span data-copy="workspace">Workspace</span> <i>/</i>
+          <b id="crumb">Projects</b></span
+        ><button
+          id="review-open"
+          aria-label="Prototype review"
+          title="Prototype review"
+        >
+          ◧ <span data-copy="review">Review</span>
+        </button>
+      </div>
+      <header class="app-header">
+        <div class="app-header-text">
+          <h1 id="title" class="app-header-title"></h1>
+          <p id="intro"></p>
+          <p id="subtitle" class="app-header-subtitle"></p>
+        </div>
+        <div
+          id="sync-progress"
+          class="sync-progress"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          data-i18n-attr="aria-label:sync.progress"
+          hidden
+        >
+          <span class="sync-progress-bar"></span>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+        <span id="toast-text" class="toast-text"></span>
+        <button
+          id="toast-action"
+          class="button strong"
+          type="button"
+          hidden
+        ></button>
+      </div>
+
+      <main>
+        <section id="projects" class="pane">
+          <div class="pane-list">
+            <div id="feature">
+              <div class="feature-text">
+                <div class="eyebrow">
+                  <span class="statusdot"></span
+                  ><span data-copy="spotlight">Project spotlight</span>
+                </div>
+                <h2 id="spot-name"></h2>
+                <p id="spot-desc"></p>
+                <button id="spot-open">
+                  <span data-copy="roadmap">Open roadmap</span> ↗
+                </button>
+              </div>
+              <div class="terrain">
+                <canvas id="terrain" aria-hidden="true"></canvas>
+              </div>
+            </div>
+            <div class="directory">
+              <div>
+                <h2 data-copy="directory">Project directory</h2>
+                <span id="dir-count"></span>
+              </div>
+              <div class="directory-tools">
+                <input
+                  id="find-project"
+                  type="search"
+                  aria-label="Find a project"
+                  placeholder="Find a project…"
+                /><select id="sort-project" aria-label="Sort projects">
+                  <option value="default">Index order</option>
+                  <option value="az">A–Z</option>
+                  <option value="za">Z–A</option>
+                </select>
+              </div>
+            </div>
+            <div class="cluster">
+              <button id="sync" class="button outline" type="button">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#nx-icon-refresh" /></svg
+                ><span data-i18n="sync.run"></span>
+              </button>
+            </div>
+            <p id="no-repo" hidden data-copy="noresults">
+              No matching projects.
+            </p>
+            <ul id="project-list" class="project-cards"></ul>
+            <div id="projects-empty" class="empty-state" hidden>
+              <p data-i18n="projects.empty"></p>
+              <button
+                id="projects-add"
+                class="button primary"
+                type="button"
+                data-i18n="projects.add"
+              ></button>
+            </div>
+          </div>
+          <article id="roadmap" class="pane-detail">
+            <button
+              id="roadmap-back"
+              class="button quiet pane-back"
+              type="button"
+              data-i18n="roadmap.back"
+            ></button>
+            <header id="project-head" class="project-head" hidden>
+              <span id="project-head-icon"></span>
+              <span id="project-head-repo" class="project-head-repo"></span>
+              <a
+                id="project-link"
+                class="button outline"
+                target="_blank"
+                rel="noopener"
+                data-i18n="project.open"
+              ></a>
+            </header>
+            <p id="detail-meta" class="detail-meta"></p>
+            <input
+              id="roadmap-search"
+              class="input raised filter"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-attr="placeholder:roadmap.search,aria-label:roadmap.search"
+              hidden
+            />
+            <p id="roadmap-empty" class="empty-state inline"></p>
+            <div id="roadmap-stale"></div>
+            <ul id="roadmap-list" class="item-list"></ul>
+          </article>
+        </section>
+
+        <section id="ideas" class="pane" hidden>
+          <div class="pane-list">
+            <p id="ideas-note" class="empty-state inline" hidden></p>
+            <div id="ideas-stale"></div>
+            <ul id="idea-list" class="item-list"></ul>
+            <div id="ideas-empty" class="empty-state" hidden>
+              <p data-i18n="ideas.empty"></p>
+              <button
+                id="ideas-add"
+                class="button primary"
+                type="button"
+                data-i18n="ideas.new"
+              ></button>
+            </div>
+          </div>
+          <article id="idea" class="pane-detail">
+            <button
+              id="idea-back"
+              class="button quiet pane-back"
+              type="button"
+              data-i18n="roadmap.back"
+            ></button>
+            <header id="idea-head" class="cluster idea-head" hidden>
+              <button
+                id="idea-rename"
+                class="button outline"
+                type="button"
+                data-i18n="ideas.rename"
+              ></button>
+              <button
+                id="idea-delete"
+                class="button outline danger"
+                type="button"
+              >
+                <svg class="icon small" aria-hidden="true">
+                  <use href="#nx-icon-trash" /></svg
+                ><span data-i18n="ideas.delete"></span>
+              </button>
+            </header>
+            <input
+              id="idea-search"
+              class="input raised filter"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-attr="placeholder:roadmap.search,aria-label:roadmap.search"
+              hidden
+            />
+            <p id="idea-empty" class="empty-state inline"></p>
+            <div id="idea-stale"></div>
+            <ul id="idea-parts" class="item-list"></ul>
+          </article>
+        </section>
+
+        <section id="catalog" class="catalog-screen" data-active="false" hidden>
+          <div class="catalog-toolbar">
+            <p class="list-row-meta" data-i18n="catalog.local"></p>
+            <div class="input-row">
+              <input
+                id="catalog-search"
+                class="input"
+                type="search"
+                autocomplete="off"
+                data-i18n-attr="placeholder:catalog.search,aria-label:catalog.search"
+              />
+              <select
+                id="catalog-filter"
+                class="select"
+                data-i18n-attr="aria-label:catalog.filter"
+              ></select>
+            </div>
+            <div class="cluster">
+              <button
+                id="catalog-add"
+                class="button primary"
+                type="button"
+                data-i18n="catalog.new"
+              ></button>
+              <button
+                id="catalog-export"
+                class="button outline"
+                type="button"
+                data-i18n="catalog.export"
+              ></button>
+              <button
+                id="catalog-import"
+                class="button outline"
+                type="button"
+                data-i18n="catalog.import"
+              ></button>
+            </div>
+            <p id="catalog-count" class="list-row-meta"></p>
+          </div>
+          <form id="catalog-form" class="catalog-form" hidden>
+            <h2 id="catalog-form-title" class="catalog-title"></h2>
+            <div class="catalog-fields">
+              <label class="catalog-field"
+                ><span data-i18n="catalog.kind"></span
+                ><select id="catalog-kind-edit" class="select"></select
+              ></label>
+              <label class="catalog-field"
+                ><span data-i18n="catalog.name"></span
+                ><input
+                  id="catalog-name"
+                  class="input"
+                  type="text"
+                  maxlength="80"
+                  required
+              /></label>
+              <label class="catalog-field"
+                ><span data-i18n="catalog.summary"></span
+                ><textarea
+                  id="catalog-summary"
+                  class="input"
+                  maxlength="500"
+                  rows="3"
+                ></textarea>
+              </label>
+              <label class="catalog-field"
+                ><span data-i18n="catalog.family"></span
+                ><input
+                  id="catalog-family"
+                  class="input"
+                  type="text"
+                  maxlength="60"
+              /></label>
+              <label class="catalog-field"
+                ><span data-i18n="catalog.path"></span
+                ><input
+                  id="catalog-path"
+                  class="input"
+                  type="text"
+                  maxlength="200"
+              /></label>
+              <label class="catalog-field"
+                ><span data-i18n="catalog.repo"></span
+                ><input
+                  id="catalog-repo"
+                  class="input"
+                  type="text"
+                  maxlength="120"
+              /></label>
+            </div>
+            <div id="catalog-similar-wrap" class="catalog-similar-wrap" hidden>
+              <h3 data-i18n="catalog.related"></h3>
+              <ul id="catalog-similar" class="catalog-similar"></ul>
+            </div>
+            <div class="cluster">
+              <button
+                class="button primary"
+                type="submit"
+                data-i18n="catalog.save"
+              ></button>
+              <button
+                id="catalog-cancel"
+                class="button outline"
+                type="button"
+                data-i18n="catalog.cancel"
+              ></button>
+              <button
+                id="catalog-delete"
+                class="button outline danger"
+                type="button"
+                data-i18n="catalog.delete"
+              ></button>
+            </div>
+          </form>
+          <p
+            id="catalog-empty"
+            class="empty-state inline"
+            data-i18n="catalog.empty"
+            hidden
+          ></p>
+          <ul id="catalog-list" class="item-list"></ul>
+          <div class="pager" id="catalog-pager" hidden><button id="prev-page"></button><span id="page-count" role="status"></span><button id="next-page"></button></div>
+          <input
+            id="catalog-import-file"
+            type="file"
+            accept="application/json,.json"
+            hidden
+          />
+        </section>
+
+        <section id="settings" class="settings" hidden>
+          <h2 class="list-group-head" data-i18n="settings.github"></h2>
+          <div class="list-group">
+            <label class="field"
+              ><input
+                id="token"
+                class="input field-input"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-attr="placeholder:settings.token" /><span
+                class="field-label"
+                data-i18n="settings.token"
+              ></span
+            ></label>
+            <button id="token-test" class="settings-row" type="button">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.tokenTest"
+              ></span>
+            </button>
+            <p class="list-row-meta" data-i18n="settings.tokenHelp"></p>
+          </div>
+          <h2 class="list-group-head" data-i18n="settings.projects"></h2>
+          <ul id="project-editor" class="list-group plain"></ul>
+          <div class="input-row">
+            <input
+              id="project-repo"
+              class="input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-attr="placeholder:settings.repo,aria-label:settings.repo"
+            />
+            <button
+              id="project-add"
+              class="button primary"
+              type="button"
+              data-i18n="settings.add"
+            ></button>
+          </div>
+          <h2 class="list-group-head" data-i18n="settings.backup"></h2>
+          <div class="list-group">
+            <button id="export" class="settings-row" type="button">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.export"
+              ></span
+              ><span class="chevron" aria-hidden="true">›</span>
+            </button>
+            <button id="import" class="settings-row" type="button">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.import"
+              ></span
+              ><span class="chevron" aria-hidden="true">›</span>
+            </button>
+            <button id="reset" class="settings-row danger" type="button">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.reset"
+              ></span>
+            </button>
+          </div>
+          <h2 class="list-group-head" data-i18n="settings.preferences"></h2>
+          <div class="list-group">
+            <div class="settings-row">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.language"
+              ></span>
+              <span id="language-value" class="settings-row-value"></span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select
+                id="language"
+                class="select"
+                data-i18n-attr="aria-label:settings.language"
+              ></select>
+            </div>
+            <div class="settings-row">
+              <span class="settings-row-label" data-i18n="settings.hand"></span>
+              <span id="hand-value" class="settings-row-value"></span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select
+                id="hand"
+                class="select"
+                data-i18n-attr="aria-label:settings.hand"
+              ></select>
+            </div>
+            <div class="settings-row">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.theme"
+              ></span>
+              <span id="theme-value" class="settings-row-value"></span>
+              <span class="chevron" aria-hidden="true">›</span>
+              <select
+                id="theme"
+                class="select"
+                data-i18n-attr="aria-label:settings.theme"
+              ></select>
+            </div>
+          </div>
+          <h2 class="list-group-head" data-i18n="settings.modules"></h2>
+          <div class="list-group">
+            <label class="switch"
+              ><span data-i18n="nav.projects"></span
+              ><input
+                class="switch-input"
+                type="checkbox"
+                role="switch"
+                data-module="projects"
+            /></label>
+            <label class="switch"
+              ><span data-i18n="nav.ideas"></span
+              ><input
+                class="switch-input"
+                type="checkbox"
+                role="switch"
+                data-module="ideas"
+            /></label>
+          </div>
+          <div id="install-group" hidden>
+            <h2 class="list-group-head" data-i18n="settings.app"></h2>
+            <div class="list-group">
+              <button id="install" class="settings-row" type="button">
+                <span
+                  class="settings-row-label"
+                  data-i18n="settings.install"
+                ></span
+                ><span class="chevron" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <h2 class="list-group-head" data-i18n="settings.help"></h2>
+          <div class="list-group">
+            <button id="show-onboarding" class="settings-row" type="button">
+              <span
+                class="settings-row-label"
+                data-i18n="settings.onboarding"
+              ></span
+              ><span class="chevron" aria-hidden="true">›</span>
+            </button>
+            <button
+              id="show-whatsnew"
+              class="settings-row"
+              type="button"
+              hidden
+            >
+              <span
+                class="settings-row-label"
+                data-i18n="settings.whatsNew"
+              ></span
+              ><span class="chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <footer class="about">
+            <p class="about-line">
+              <span id="version"></span
+              ><span
+                id="version-status"
+                class="version-status"
+                role="status"
+                data-status="checking"
+                ><svg data-for="checking" class="icon small" aria-hidden="true">
+                  <use href="#nx-icon-refresh" /></svg
+                ><svg data-for="current" class="icon small" aria-hidden="true">
+                  <use href="#nx-icon-check-circle" /></svg
+                ><svg data-for="outdated" class="icon small" aria-hidden="true">
+                  <use href="#nx-icon-download" /></svg
+                ><svg data-for="unknown" class="icon small" aria-hidden="true">
+                  <use href="#nx-icon-offline" /></svg
+                ><span
+                  id="version-status-text"
+                  class="version-status-text"
+                ></span
+              ></span>
+            </p>
+            <button id="update" class="button accent" type="button" hidden>
+              <span data-i18n="settings.update"></span>
+            </button>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <button
+      id="fab"
+      class="fab"
+      type="button"
+      data-i18n-attr="aria-label:item.add"
+    >
+      +
+    </button>
+
+    <nav class="nav-bar" data-i18n-attr="aria-label:nav.label">
+      <button class="nav-item" type="button" data-view="catalog">
+        <svg class="icon" aria-hidden="true">
+          <use href="#nx-icon-portfolio" />
+        </svg>
+        <span data-i18n="nav.catalog"></span>
+      </button>
+      <button class="nav-item" type="button" data-view="projects">
+        <svg class="icon" aria-hidden="true"><use href="#nx-icon-note" /></svg>
+        <span data-i18n="nav.projects"></span>
+      </button>
+      <button class="nav-item" type="button" data-view="ideas">
+        <svg class="icon" aria-hidden="true"><use href="#nx-icon-bulb" /></svg>
+        <span data-i18n="nav.ideas"></span>
+      </button>
+      <button class="nav-item" type="button" data-view="settings">
+        <svg class="icon" aria-hidden="true">
+          <use href="#nx-icon-settings" />
+        </svg>
+        <span data-i18n="nav.settings"></span>
+      </button>
+    </nav>
+
+    <div id="whatsnew-sheet" class="sheet-layer" hidden>
+      <div id="whatsnew-veil" class="sheet-veil"></div>
+      <section
+        id="whatsnew"
+        class="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="whatsnew-title"
+      >
+        <div class="sheet-grab"></div>
+        <header class="sheet-head">
+          <h2
+            id="whatsnew-title"
+            class="sheet-title main"
+            data-i18n="whatsNew.title"
+          ></h2>
+          <button
+            id="whatsnew-close"
+            class="button tonal"
+            type="button"
+            data-i18n="whatsNew.close"
+          ></button>
+        </header>
+        <div id="whatsnew-body" class="sheet-body whatsnew-body"></div>
+      </section>
+    </div>
+
+    <div id="item-sheet" class="sheet-layer" hidden>
+      <div id="item-veil" class="sheet-veil"></div>
+      <form
+        id="item-form"
+        class="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="item-sheet-title"
+        autocomplete="off"
+      >
+        <div class="sheet-grab"></div>
+        <header class="sheet-head">
+          <h2 id="item-sheet-title" class="sheet-title main"></h2>
+          <button
+            id="item-close"
+            class="button icon"
+            type="button"
+            data-i18n-attr="aria-label:item.close"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#nx-icon-close" />
+            </svg>
+          </button>
+        </header>
+        <div class="sheet-body">
+          <select
+            id="item-section"
+            class="select"
+            required
+            data-i18n-attr="aria-label:item.section"
+          ></select>
+          <label class="field"
+            ><input
+              id="item-title"
+              class="input field-input"
+              type="text"
+              maxlength="80"
+              required
+              data-i18n-attr="placeholder:item.title" /><span
+              class="field-label"
+              data-i18n="item.title"
+            ></span
+          ></label>
+          <label class="field">
+            <textarea
+              id="item-body"
+              class="input field-input multiline"
+              maxlength="500"
+              rows="3"
+              data-i18n-attr="placeholder:item.body"
+            ></textarea
+            ><span class="field-label" data-i18n="item.body"></span
+          ></label>
+          <div id="item-also" hidden>
+            <h3 class="sheet-title part" data-i18n="item.alsoTo"></h3>
+            <div
+              id="item-also-list"
+              class="cluster"
+              role="group"
+              data-i18n-attr="aria-label:item.alsoTo"
+            ></div>
+          </div>
+        </div>
+        <footer class="sheet-foot">
+          <button id="item-delete" class="button outline danger" type="button">
+            <svg class="icon small" aria-hidden="true">
+              <use href="#nx-icon-trash" /></svg
+            ><span data-i18n="item.delete"></span>
+          </button>
+          <button
+            class="button primary"
+            type="submit"
+            data-i18n="item.save"
+          ></button>
+        </footer>
+      </form>
+    </div>
+
+    <div id="name-sheet" class="sheet-layer" hidden>
+      <div id="name-veil" class="sheet-veil"></div>
+      <form
+        id="name-form"
+        class="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="name-sheet-title"
+        autocomplete="off"
+      >
+        <div class="sheet-grab"></div>
+        <header class="sheet-head">
+          <h2 id="name-sheet-title" class="sheet-title main"></h2>
+          <button
+            id="name-close"
+            class="button icon"
+            type="button"
+            data-i18n-attr="aria-label:ideas.close"
+          >
+            <svg class="icon" aria-hidden="true">
+              <use href="#nx-icon-close" />
+            </svg>
+          </button>
+        </header>
+        <div class="sheet-body">
+          <label class="field"
+            ><input
+              id="name-input"
+              class="input field-input"
+              type="text"
+              maxlength="80"
+              required
+              data-i18n-attr="placeholder:ideas.name" /><span
+              class="field-label"
+              data-i18n="ideas.name"
+            ></span
+          ></label>
+        </div>
+        <footer class="sheet-foot">
+          <button
+            class="button primary"
+            type="submit"
+            data-i18n="ideas.save"
+          ></button>
+        </footer>
+      </form>
+    </div>
+
+    <div
+      id="onboarding"
+      class="onboarding"
+      role="dialog"
+      aria-modal="true"
+      data-i18n-attr="aria-label:onboarding.label"
+      hidden
+    >
+      <div id="onboarding-page" class="onboarding-page">
+        <div class="onboarding-art">
+          <svg data-page="welcome" viewBox="0 0 240 160" aria-hidden="true">
+            <rect
+              class="art-card"
+              x="70"
+              y="16"
+              width="100"
+              height="128"
+              rx="12"
+            />
+            <path class="art-accent" d="M90 50h60M90 74h44M90 98h52" />
+            <circle class="art-solid" cx="170" cy="130" r="18" />
+            <path class="art-on-solid" d="M170 122v16M162 130h16" />
+          </svg>
+          <svg data-page="offline" viewBox="0 0 240 160" aria-hidden="true">
+            <rect
+              class="art-card"
+              x="70"
+              y="16"
+              width="100"
+              height="128"
+              rx="12"
+            />
+            <path
+              class="art-accent"
+              d="M96 70a34 34 0 0 1 48 0M106 82a20 20 0 0 1 28 0"
+            />
+            <circle class="art-accent" cx="120" cy="96" r="4" />
+            <path d="M92 52l56 64" />
+          </svg>
+        </div>
+        <div aria-live="polite">
+          <h2 id="onboarding-title" class="onboarding-title"></h2>
+          <p id="onboarding-text" class="onboarding-text"></p>
+        </div>
+      </div>
+      <div id="onboarding-dots" class="onboarding-dots" role="img"></div>
+      <div class="onboarding-actions">
+        <button
+          id="onboarding-skip"
+          class="button outline quiet"
+          type="button"
+          data-i18n="onboarding.skip"
+        ></button>
+        <button
+          id="onboarding-next"
+          class="button primary"
+          type="button"
+        ></button>
+      </div>
+    </div>
+
+    <input
+      id="import-file"
+      type="file"
+      accept="application/json,.json"
+      hidden
+    />
+
+    <dialog id="review" aria-labelledby="review-heading">
+      <header>
+        <h2 id="review-heading" data-copy="reviewTitle">Prototype review</h2>
+        <button id="review-close" aria-label="Close">×</button>
+      </header>
+      <div class="review-body">
+        <label>Simulation<select id="scenario"></select></label
+        ><label
+          >Appearance<select id="review-theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        ><button id="reset-demo">Restore demonstration data</button>
+        <details>
+          <summary>Design rationale</summary>
+          <p>
+            An illustrated atlas gives each repository a recognizable mark. A
+            searchable index leads directly to its roadmap. Device-only records
+            live in Portfolio.
+          </p>
+        </details>
+        <details>
+          <summary>Functional parity</summary>
+          <p>
+            83 audited capabilities. Projects and Ideas share the Markdown
+            editor and queue. Portfolio uses separate device storage.
+          </p>
+          <a href="docs/functional-parity.md">Read the feature matrix ↗</a>
+        </details>
+        <details id="showcase">
+          <summary>Design system</summary>
+          <label
+            >Find a component<input type="search" id="component-search"
+          /></label>
+          <div id="components"></div>
+        </details>
+      </div>
+    </dialog>
+    <dialog id="destination" aria-labelledby="dest-title">
+      <header>
+        <h2 id="dest-title"></h2>
+        <button aria-label="Close" onclick="this.closest('dialog').close()">
+          ×
+        </button>
+      </header>
+      <p data-copy="dest">
+        This demo represents the external destination locally.
+      </p>
+      <code id="dest-url"></code>
+    </dialog>
+    <script src="js/simulation.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/workspace.js"></script>
+    <script src="js/nexus.js"></script>
+  </body>
+</html>

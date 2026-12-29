@@ -1,6 +1,6 @@
 import { direction, pressSection, slideTo } from '#sections';
 import { visibleSections } from '#modules';
-import { ui, off, render, scroller, guardClick } from '#ui/context';
+import { ui, off, state, syncing, t, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
 import { showNavButton } from '#ui/dust';
 
@@ -32,6 +32,12 @@ export const renderNav = () => {
     if (button.dataset.view === ui.view) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
+  const pending = state.queue.filter((entry) => !entry.stale).length;
+  const status = syncing ? 'syncing' : !navigator.onLine ? 'offline' : pending ? 'pending' : 'ready';
+  document.getElementById('nav-status-dot').dataset.status = status;
+  document.getElementById('nav-status-text').textContent = status === 'syncing' ? t('sync.running')
+    : status === 'offline' ? t(pending ? 'sync.offlinePending' : 'sync.offline', { count: pending })
+      : status === 'pending' ? t('sync.pending', { count: pending }) : t('atlas.personal');
 };
 
 export const bind = () => {

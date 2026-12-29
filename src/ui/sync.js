@@ -110,7 +110,7 @@ export const renderSync = () => {
   else if (!token) text = t('sync.noToken');
   else if (!navigator.onLine || ui.syncError === 'network') text = waiting ? t('sync.offlinePending', { count: waiting }) : t('sync.offline');
   else if (waiting) text = t('sync.pending', { count: waiting });
-  $('subtitle').textContent = text;
+  $('subtitle').textContent = ui.view === 'catalog' ? t('catalog.localStatus') : text;
   $('sync').disabled = syncing || !token;
   // The bar of the sync fills one step for each repository (SYNC-9).
   const share = syncShare(ui.syncProgress.done, ui.syncProgress.total);

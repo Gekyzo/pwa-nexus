@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- **Portfolio** brings your personal apps, projects and ideas into one searchable list. Add an idea without a repository, see related work while naming it, and export or import a JSON backup. Portfolio stays on this device.
 - Spinach joins the projects. It shows at the end of your list after the update.
 
 ## 0.1.22 - 2026-10-31

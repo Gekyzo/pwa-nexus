@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- **Portafolio** reúne tus apps, proyectos e ideas personales en una lista con búsqueda. Añade ideas sin repositorio, consulta trabajos relacionados al darles nombre y exporta o importa una copia JSON. El portafolio se guarda en este dispositivo.
 - Spinach se une a los proyectos. Aparece al final de tu lista tras la actualización.
 
 ## 0.1.22 - 2026-10-31

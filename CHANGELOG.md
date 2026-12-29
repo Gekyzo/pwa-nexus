@@ -4,6 +4,11 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+- Project Atlas brings an illustrated project directory, spotlight, focused roadmaps and ideas, responsive navigation and browser history to the production app.
+- Portfolio gains local filtering and pagination; the separate catalog backup remains on-device.
+- A local Portfolio section inventories personal apps and projects, with private ideas, search and related-work hints (CAT-1 … CAT-5).
+- The Portfolio exports and imports a separate local JSON backup; its data never goes to GitHub.
+
 - `Gekyzo/pwa-foodie` joins the default projects as Spinach (PROJ-1). A stored list gets it once at the next start (PROJ-4).
 
 ## 0.1.22 - 2026-10-31

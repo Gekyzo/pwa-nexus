@@ -7,20 +7,20 @@ test('MODULES is projects and ideas', () => {
 });
 
 test('turning ideas off hides the ideas section', () => {
-  assert.deepEqual(visibleSections(['ideas']), ['projects', 'settings']);
-  assert.deepEqual(visibleSections(['projects', 'ideas']), ['settings']);
+  assert.deepEqual(visibleSections(['ideas']), ['catalog', 'projects', 'settings']);
+  assert.deepEqual(visibleSections(['projects', 'ideas']), ['catalog', 'settings']);
 });
 
 test('visibleSections with no module off is the full navigation', () => {
-  assert.deepEqual(visibleSections([]), ['projects', 'ideas', 'settings']);
+  assert.deepEqual(visibleSections([]), ['catalog', 'projects', 'ideas', 'settings']);
 });
 
 test('visibleSections without projects keeps settings', () => {
-  assert.deepEqual(visibleSections(['projects']), ['ideas', 'settings']);
+  assert.deepEqual(visibleSections(['projects']), ['catalog', 'ideas', 'settings']);
 });
 
 test('visibleSections ignores an unknown id', () => {
-  assert.deepEqual(visibleSections(['shops']), ['projects', 'ideas', 'settings']);
+  assert.deepEqual(visibleSections(['shops']), ['catalog', 'projects', 'ideas', 'settings']);
 });
 
 test('switchModule turns a module off and on', () => {

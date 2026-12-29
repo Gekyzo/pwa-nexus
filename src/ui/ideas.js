@@ -175,7 +175,7 @@ export const renderIdeas = () => {
   const view = ideasView();
   // An idea that left the file, by a sync or a discard, closes.
   const idea = openIdeaOf(view);
-  if (!idea) ui.idea = null;
+  if (!idea && view.loaded) ui.idea = null;
   $('idea-list').replaceChildren(...view.ideas.map(ideaRow));
   $('ideas-note').textContent = t('ideas.notLoaded');
   $('ideas-note').hidden = view.loaded;

@@ -5,16 +5,17 @@ Rules of `src/sections.js`, `src/modules.js`, `src/onboarding.js` and the views 
 
 ## Size classes
 
-The size classes, the navigation element, the `pane` layout and the safe areas are the rules
-LAY-1 to LAY-4 of the design system (04-design-system). In this app the Projects section uses the
-`pane` layout (LAY-3). From 840px, with no project open, the detail says `projects.pick`.
+The Project Atlas places a labelled rail from 600px and a thumb bar on phones. Its overview is a
+searchable, sortable grid of repositories with local contour covers and a spotlight. A selected
+roadmap takes the full content column at every size. Ideas uses the same focused list and detail
+pattern. The safe areas follow LAY-4 of the design system (04-design-system).
 
 ## Navigation
 
-- **NAV-1** The sections are `projects`, `ideas` and `settings`, in the order of `SECTIONS`. The navigation
-  shows one item for each section that is on (MOD-1): its icon and its name under it, as in
-  pwa-shopping-list. The current one has `aria-current="page"`, and its title is the title of the
-  header.
+- **NAV-1** The sections are `catalog`, `projects`, `ideas` and `settings`, in the order of `SECTIONS`. The navigation
+  shows one item for each section that is on (MOD-1). The current one has `aria-current="page"`,
+  and its title is the title of the header. The URL fragment holds the module and, when open, a
+  repository or idea name. Browser Back and Forward restore that selection and clear its search.
 - **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
   a row and of a field, goes to the next section (slide left) or the previous one (slide right).
   It stops at the first and the last section. The content comes in from its side.
@@ -23,6 +24,8 @@ LAY-1 to LAY-4 of the design system (04-design-system). In this app the Projects
   search; in Ideas, an open idea goes back to the list of ideas. With no detail open, the press does nothing. `pressSection` of `src/sections.js`.
 
 ## Modules
+
+Portfolio is always available; the Projects and Ideas modules can be turned off.
 
 - **MOD-1** `MODULES` lists the parts that Settings turns off: `projects`, which shows the Projects
   section, and `ideas`, which shows the Ideas section. With a module off, its sections leave the navigation, and a view of one of them goes

@@ -19,6 +19,7 @@ The names of the screen are the English ones; `src/locales/es.js` is the source 
 | [07-roadmap.md](07-roadmap.md) | The ROADMAP model, its operations and the projects screen |
 | [08-github-sync.md](08-github-sync.md) | The GitHub client, the action queue and its sync, the cache, the projects and the token |
 | [09-ideas.md](09-ideas.md) | The ideas of new apps in IDEAS.md, their operations and the Ideas section |
+| [09-catalog.md](09-catalog.md) | The local personal portfolio and its overlap hints and backup |
 
 ## Rule identifiers
 
@@ -40,6 +41,7 @@ The rules DS-1 to DS-8 and LAY-1 to LAY-4 belong to the design system, `pwa-desi
 | `ROAD`, `UI` | 07-roadmap |
 | `GH`, `SYNC`, `CACHE`, `PROJ`, `TOK` | 08-github-sync |
 | `IDEA` | 09-ideas |
+| `CAT` | 09-catalog |
 
 ## Words
 
@@ -48,7 +50,7 @@ The rules DS-1 to DS-8 and LAY-1 to LAY-4 belong to the design system, `pwa-desi
 | Shell | The files that the service worker keeps for offline use: `SHELL` of `sw.js` |
 | Deploy | A release tag `vX.Y.Z` that GitHub Pages publishes |
 | Size class | compact (below 600px), medium (600px to 839px) or expanded (840px and up) |
-| Section | One of the screens of the navigation: Projects, Ideas and Settings |
+| Section | One of the screens of the navigation: Portfolio, Projects, Ideas and Settings |
 | Module | A part of the app that Settings turns off, with its sections |
 | Pane | The list and the detail of one entry, side by side in the expanded class |
 | Sheet | A panel that comes up from the bottom of the screen |

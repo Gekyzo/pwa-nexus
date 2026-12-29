@@ -1,4 +1,4 @@
-const CACHE = 'pwa-nexus-shell-v4';
+const CACHE = 'pwa-nexus-shell-v6';
 
 const SHELL = [
   './',
@@ -10,12 +10,16 @@ const SHELL = [
   './icons.svg',
   './manifest.webmanifest',
   './src/app.js',
+  './src/atlas.js',
+  './src/atlas-route.js',
+  './src/ui/atlas-art.js',
   './src/config.js',
   './src/ui/context.js',
   './src/ui/controls.js',
   './src/ui/install.js',
   './src/ui/nav.js',
   './src/ui/projects.js',
+  './src/ui/catalog.js',
   './src/ui/sync.js',
   './src/ui/item.js',
   './src/ui/ideas.js',
@@ -31,6 +35,8 @@ const SHELL = [
   './src/github.js',
   './src/queue.js',
   './src/projects.js',
+  './src/catalog.js',
+  './src/catalog-seed.js',
   './src/cache.js',
   './src/install.js',
   './src/sections.js',

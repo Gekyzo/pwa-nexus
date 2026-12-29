@@ -1,0 +1,439 @@
+# Original regression suite
+
+Command: npm test. 435 cases, 432 passed, three skipped template-initialization cases. These are unit, contract and markup checks, separate from full browser journeys.
+
+- the import map of the page gives each module of src its alias
+- each \#ds/ alias of the page names a vendored module of the design system
+- the import map comes before the module script of the page
+- Node resolves an alias to the same file as the page
+- no module of src imports another one by a relative path
+- the cache key has the slug (CACHE-1)
+- putEntry replaces the entry of one repository, dropEntry removes it
+- normalizeCache keeps file and missing entries, and drops unknown fields
+- normalizeCache refuses a cache that is not valid
+- renameEntries moves the entry of an old name to the new one, and keeps an entry of the new name (PROJ-6)
+- cacheKeyOf keeps ROADMAP.md on the repo key, and puts another file after a colon (CACHE-1)
+- renameEntries moves a file key with its repo (PROJ-6)
+- seeded personal inventory is a valid local catalog (CAT-1, CAT-2)
+- offering the seed does not restore a removed entry (CAT-2)
+- search finds a family and checks duplicate idea names (CAT-3)
+- idea entries are first-class and survive export normalization (CAT-4)
+- a malformed catalog is rejected rather than erasing valid entries (CAT-1)
+- releaseChangelog gives the version and the date to the changes of Unreleased
+- releaseChangelog keeps a changelog whose Unreleased has no change
+- releaseChangelog keeps a changelog with no Unreleased heading
+- releaseChangelog releases an Unreleased that is the last section
+- releaseChangelog does not take a subheading or a longer heading for Unreleased
+- localDate gives the day of the date in the local time zone
+- hasUnreleased is true when Unreleased holds a change
+- hasUnreleased is false for no change, an empty Unreleased or no Unreleased heading
+- the rules read the shared stylesheet and styles.css
+- the design system has rules to run
+- styles.css declares the five layers first, and each rule is in one of them (DS-1)
+- a raw value of a token property is only in the tokens layer (DS-2)
+- a keyframe takes its colours from the tokens (DS-2)
+- a raw width or height is not in the screens layer (DS-2)
+- reduced motion sets the motion tokens to 0ms in one place (DS-2)
+- each svg of the page uses a symbol, except the drawings of the walkthrough (DS-5)
+- each icon that the page or the code names is a symbol of icons.svg (DS-5)
+- each symbol of icons.svg is used (DS-5)
+- only icon() of controls.js builds an svg (DS-5)
+- every action is a button of the design system (DS-3)
+- primary is a variant of button only (DS-3)
+- chips, pills, segments and switches are components (DS-3)
+- the muted colour of an icon button does not outrank its variants
+- inputs, fields and selects are components (DS-3)
+- the header and the bottom bar are components (DS-3)
+- sheets, toasts, banners and empty states are components (DS-3)
+- rows, list groups and section heads are components (DS-3)
+- the catalogue has no error (DS-6)
+- each class that the page or the code uses is documented (DS-6)
+- each class of a selector is documented (DS-6)
+- each example of the catalogue uses known classes and icons (DS-6)
+- no selector styles a bare element inside a class, and none has an id (DS-4)
+- a variant is used with its block in the page (DS-3)
+- a className of the code is a literal, so that the test can read it
+- the catalogue page reads each view of src/ui/ (DS-7)
+- the frame of the catalogue page does not reach into the examples (DS-7)
+- a width query uses only the breakpoints 600px, 840px and 1024px, as min-width (DS-8)
+- the rail stands at the start side with either hand (LAY-2)
+- the pane layout is documented with its parts (LAY-3)
+- the content and the fixed controls keep out of a cutout on either side (LAY-4)
+- the doc comments of the design system carry no words of another app
+- a height is never 44px, and a control is at least the tap size (TAP-1)
+- the line colour is a border, never a text colour (TAP-2)
+- text is never justified (TXT-1)
+- an input draws its focus as a border, with no outline (FOCUS-1)
+- each sheet has a sheet-head with a close or Done button (SHEET-1)
+- each empty state holds a button, except an inline one (STATE-1)
+- each mirrored block that the css defines has a left-hand rule (HAND-1)
+- the screen parts of the app are documented in styles.css (DSV-3)
+- the versions of styles.css document the variants that the app adds (DSV-3)
+- base64 round-trips UTF-8 text (GH-2)
+- decodeBase64 ignores the line breaks that GitHub puts in content
+- getFile reads the contents API of api.github.com with the token, past the cache (GH-2, GH-5)
+- putFile sends the message, the base64 text and the sha, and returns the new sha (GH-3)
+- putFile with no sha sends no sha key: it creates the file (GH-3)
+- the errors of GitHub are typed (GH-4)
+- a stored language that is supported wins
+- a stored language that is not supported is ignored
+- the first supported base of the preferred languages wins
+- no supported preferred language gives the fallback
+- one preferred language that is text, not a list, resolves too
+- a regional language resolves to its base
+- the languages are English and Spanish
+- t replaces each placeholder with its parameter
+- t puts user text in as typed
+- t selects the plural form by the count
+- a plural category with no form, or no count, uses the other form
+- a missing key shows the fallback text, then the key
+- each language has a catalog and a name
+- each catalog has the keys of the Spanish catalog
+- each entry has the kind and the placeholders of the Spanish entry
+- a plural entry has the forms one and other, and no entry is empty
+- the Spanish catalog has each message key of the pure modules
+- intlTag gives the code of each language that has no regional tag
+- app.title is a descriptor in each language, then the brand, as the fallbacks show it
+- the ideas live in IDEAS.md of pwa-nexus, with three English parts
+- addIdea on an empty file writes the H1 and the three parts
+- addIdea appends after the last idea with one blank line
+- addIdea keeps the line ending
+- addIdea refuses a taken name in any case
+- addIdea refuses a name that cleanName refuses
+- cleanName trims and keeps the text
+- renameIdea rewrites the heading line only
+- renameIdea to the same name is a no-op
+- renameIdea changing only the case is allowed
+- renameIdea to the name of another idea is ideaTaken, and a missing idea is ideaMissing
+- deleteIdea removes the idea and its parts and leaves no double blank line
+- ideaText returns the lines of the idea
+- restoreIdea puts back what deleteIdea removed
+- ideasOf counts the fixed parts only
+- ideasOf marks a later H2 of the same name as duplicate
+- the fixture comes back byte for byte
+- parseArgs reads the slug, the name and the options
+- parseArgs refuses a bad slug, a missing name, a bad colour and a name that breaks a literal
+- init renames the app, resets the version and leaves no trace of the template # SKIP
+- init refuses to run a second time and changes nothing # SKIP
+- init puts a name with $ patterns in as typed # SKIP
+- an app opened standalone starts installed, else idle
+- the prompt of the browser makes the install available
+- a dismissed prompt goes back to idle until the next prompt
+- installed is final
+- an unknown event changes nothing
+- the Install button shows only while the install is available
+- the views exist
+- no module imports app
+- a pure module imports no view
+- the imports among the views have no cycle
+- only the owner assigns a shared value
+- SHELL of sw.js has each module of src
+- SHELL of sw.js has the style sheet and the icons
+- the page has translated text and translated attributes
+- each key of the page is in the Spanish catalog
+- an element with a text key is empty in the markup
+- the markup has no text of its own
+- the walkthrough has one drawing for each page, in the order of the pages
+- the walkthrough shows the app icon first, out of the page that changes, with no text
+- the walkthrough has Saltar and the next button in one bar at the bottom, Saltar first
+- the item sheet has a veil, a dialog with a head, a section picker, text fields with their maximum lengths and a foot (UI-3, UI-7)
+- the item sheet has the other projects to add a new item to, hidden until it opens (UI-3)
+- the What's new sheet has a veil, a dialog with its title and Close, and a body (VER-22)
+- Help in Settings has the What's new row after the introduction, hidden until there are notes (VER-23)
+- Backup ends with Delete all data, a danger row with no chevron (SET-2)
+- the ideas pane, its nav item and its module switch exist (IDEA-8, NAV-1, MOD-1)
+- the name sheet has a veil, a dialog with a head, one name field of at most 80 characters and Save (IDEA-9)
+- the sprite has the icon of the Ideas item
+- the idea detail has back, rename, delete, search and its lists (IDEA-11)
+- MODULES is projects and ideas
+- turning ideas off hides the ideas section
+- visibleSections with no module off is the full navigation
+- visibleSections without projects keeps settings
+- visibleSections ignores an unknown id
+- switchModule turns a module off and on
+- switchModule ignores an unknown id and does not change its input
+- PAGES has the two pages in their order, each one time
+- shouldShow is true for no flag and no stored state
+- shouldShow is false for a stored state
+- shouldShow is false after the walkthrough was seen
+- step goes one page forward and one page back
+- step stays on the page for no direction
+- step does not go past the first and the last page
+- isLast is true for the last page only
+- textParts marks the text between backticks as a key
+- textParts gives one plain part for a text with no backtick
+- textParts reads keys at the start and at the end, and leaves out empty parts
+- textParts keeps a backtick with no pair as text
+- textParts reads an icon of the sprite at the start of a key, with or without text
+- textParts reads a \# that is not at the start of a key, or a lone \#, as text
+- textParts marks the text between two ** as strong
+- textParts reads a key beside and inside a strong text
+- textParts keeps a ** with no pair as text
+- textParts keeps a ** inside a key as the text of the key
+- makeParticles makes one particle for each opaque square of PARTICLE_SIZE px
+- makeParticles skips a square that is transparent or almost transparent
+- makeParticles takes the colour and the opacity of the square
+- makeParticles releases the left of the picture first, in the time of STAGGER
+- makeParticles sends each particle up and to the right
+- makeParticles of an empty picture is empty
+- particleAt keeps a particle in its place, opaque, before its delay
+- particleAt moves the particle by dx, dy and fades it out at the end of its life
+- particleAt moves the particle away from its place on the way
+- the last particle ends its life at the end of the time
+- decodePng gives back the pixels that encodePng wrote
+- decodePng reads the filters of a PNG from another encoder
+- decodePng rejects data that is not a PNG
+- decodePng rejects a format other than 8-bit RGBA without interlace
+- clearWhite makes the white that touches the edge transparent and keeps a white inside the art
+- clearWhite turns an edge blended with the white into the colour at part alpha
+- resizeRgba averages with the alpha, so a transparent pixel gives no colour
+- the doc key has the slug (PROJ-1)
+- a new doc has the eleven default projects and no queue (PROJ-1)
+- addProject takes owner/name, a URL or a .git name, and labels it with the name by default
+- an invalid or taken repository, or a long label, is an error (PROJ-1)
+- renameProject changes the label, and a blank label goes back to the name
+- removeProject drops the project and its queued actions (PROJ-2)
+- removeProject keeps the idea actions of the repository (PROJ-2)
+- normalizeDoc keeps the file of an entry
+- normalizeDoc keeps a valid doc, drops unknown fields, and trims labels
+- normalizeDoc refuses a doc that is not valid
+- offerDefaults adds the new default projects once to a stored list (PROJ-4)
+- offerDefaults never adds back a default project that the user removed (PROJ-4)
+- offerDefaults keeps a project the user added already, in any case, and changes no input
+- normalizeDoc keeps the offered defaults, and refuses a list that is not of repositories
+- restoreProject puts a removed project back at its place, with its actions after the others (UI-10)
+- restoreProject leaves out the actions that GitHub has, and does nothing for a project that is back already
+- normalizeDoc keeps the sent mark of an entry, so it outlives a restart (SYNC-11)
+- appUrl is the GitHub Pages site of the repository (PROJ-5)
+- a repository named <owner>.github.io is the root of its Pages site (PROJ-5)
+- iconUrl is the 192 px icon of the app at its Pages site (PROJ-5)
+- normalizeDoc gives a renamed repository its new name in the projects, the queue and the defaults (PROJ-6)
+- a doc with the old and the new name of a repository keeps the first project and both queues (PROJ-6)
+- a renamed doc gets no second Bodega from the defaults (PROJ-4, PROJ-6)
+- RENAMED maps each old name, in lower case, to the new one (PROJ-6)
+- makeEntry builds a queue entry (SYNC-1)
+- isEntry accepts a stored entry and refuses a broken one
+- applyEntry runs each operation, and an unknown one is an error
+- messageOf names each action as a commit subject (SYNC-4)
+- enqueue appends, pendingOf keeps the order of one repository, discardEntry removes one
+- settleQueue removes the done entries and marks the stale ones
+- viewOf applies the waiting entries in order and lists the ones that fail (SYNC-2)
+- roadmapView has no text for a project with no cache or no ROADMAP.md
+- stopsSync is true for auth, rateLimit and network only: a repository the token cannot reach does not stop the others (SYNC-7)
+- commitMessageOf tags the subject and names the app and its version in a trailer (SYNC-4)
+- syncRepo puts the commit message with the version it gets (SYNC-4)
+- syncRepo commits each action in order, one commit for each (SYNC-3, SYNC-4)
+- syncRepo removes an action that changes nothing with no commit (SYNC-3)
+- syncRepo gets the file again after one conflict and retries (SYNC-5)
+- syncRepo stops the repository on a second conflict and keeps the action (SYNC-5)
+- syncRepo marks an action stale when the remote item was renamed, and goes on (SYNC-6)
+- syncRepo skips an entry that is stale already
+- syncRepo stops on a network error and keeps the actions not sent (SYNC-7)
+- syncRepo with no ROADMAP.md returns no file and does nothing
+- syncRepo marks an edit stale when the item changed on GitHub since it was read (SYNC-6)
+- syncRepo marks a delete stale when the item changed on GitHub since it was read (SYNC-6)
+- an edit whose base matches the remote item applies
+- isEntry checks the arguments of each action, so a broken import cannot reach the screen
+- applyEntry never throws on broken arguments: the entry fails instead
+- hasSection matches the exact path of a section only (UI-3)
+- checkEach returns the entries of every repository, without a no-op action (UI-3)
+- checkEach stops at the first repository where an action fails, also the second one (UI-3)
+- syncShare is the part of the repositories that the sync has done (SYNC-9)
+- syncShare is 0 with no repository, and never more than 1 (SYNC-9)
+- syncRepo skips an action that left the queue during the sync: no commit, neither done nor stale (UI-4, PROJ-2)
+- syncRepo asks keep just before each commit, so an action dropped while another one is sent is not sent
+- syncRepo names the action it sends, and null once the answer is in
+- syncRepo reports an action whose commit had no answer as sent (SYNC-11)
+- settleQueue marks the sent entries, and isEntry accepts the mark (SYNC-11)
+- syncRepo counts a sent action that GitHub already has as done, with no commit (SYNC-11)
+- syncRepo commits a sent action that never reached GitHub
+- syncRepo still marks a sent action stale when GitHub has other text, and an unsent one too
+- restoreEntry puts a discarded action back at its place in the queue as it is now (UI-10)
+- restoreEntry does nothing for an action that is in the queue already
+- withoutEntries drops the actions that GitHub has from a doc to go back to (UI-10)
+- syncRepo keeps a sent delete stale while an item still has its title or its body (SYNC-11)
+- viewOf shows a sent action that the text already has as applied, not as failed (SYNC-11)
+- restoreEntry does not put back an action that GitHub has (UI-10)
+- undoDeleteOf discards a delete that surely was not sent, and re-adds the item as maybe there otherwise (UI-4)
+- makeEntry puts the file on an entry only when it is not ROADMAP.md (SYNC-1)
+- isEntry accepts each idea op and refuses bad args (SYNC-1)
+- applyEntry runs the idea ops
+- renameIdea and deleteIdea with a changed base are error.itemChanged (SYNC-6)
+- pendingOf keeps the files apart
+- messageOf names the idea ops (SYNC-4)
+- messageOf says idea entry for an item of IDEAS.md (SYNC-4)
+- a sent idea action that GitHub already has is done with no commit (SYNC-11)
+- a sent renameIdea whose old name is still there is stale (SYNC-11)
+- an add before a rename applies under the old name, then moves with the rename
+- syncRepo with create writes a missing file (SYNC-3)
+- syncRepo with create and no entries returns notFound
+- syncRepo without create keeps notFound for a missing file
+- a create that meets a file made meanwhile retries on it (SYNC-5)
+- syncRepo with create returns notFound and no file when nothing was committed to a missing file (CACHE-1)
+- release-notes has one file for each language and no other file
+- each release-notes file has the same released versions in the same order
+- release bumps the patch, commits the bump and tags it
+- release refuses release notes whose languages disagree on Unreleased and writes nothing
+- release accepts release notes with no change in any language
+- release takes a minor or a major step
+- release refuses an unknown level and changes nothing
+- release refuses a branch that is not main
+- release refuses a working tree with changes
+- release refuses a version whose tag exists
+- release refuses a main that is behind origin and writes nothing
+- release accepts a main that is ahead of origin
+- release refuses an origin that it cannot fetch and writes nothing
+- release refuses release notes whose languages do not have the same versions and writes nothing
+- parse finds the H2 and H3 sections with their paths, and skips the H1 (ROAD-1, ROAD-2)
+- parse reads bold titles, continuation lines and plain bullets (ROAD-3)
+- intro prose is not an item, and an H4 is not a section (ROAD-3)
+- treeOf nests each H3 under its H2 and totals the items of the H2 (ROAD-10)
+- treeOf keeps an H3 before the first H2 at the top, with no children (ROAD-10)
+- outlineOf lists the sections in tree order with their depth, an H3 by its title (ROAD-10)
+- filterTree with an empty or blank query gives the tree as it is (ROAD-11)
+- filterTree matches the title or the body, in any case and with no accents (ROAD-11)
+- filterTree needs each word of the query in the title or the body (ROAD-11)
+- filterTree keeps an H2 with no match of its own when an H3 of it matches (ROAD-11)
+- a bold title written as **Title**. reads the same
+- cleanItem trims, drops asterisks and final periods, and makes the body one line (ROAD-7)
+- addItem appends after the last item of the section (ROAD-5)
+- addItem to a section with no item puts it after the intro, after a blank line (ROAD-5)
+- addItem keeps CRLF line ends and a missing final newline (ROAD-9)
+- a blank, long or taken title, or a long body, is an error and the text is unchanged (ROAD-7)
+- a missing section or item is an error and the text is unchanged (ROAD-8)
+- editItem rewrites only the lines of its item, continuation lines included (ROAD-6)
+- editItem with the same values changes nothing, even on a plain bullet
+- editItem to the title of another item of the section is an error (ROAD-7)
+- deleteItem removes the lines of its item and leaves no double blank line (ROAD-6)
+- moveItem takes the item to the end of the target section (ROAD-6)
+- moveItem to its own section changes nothing (ROAD-7)
+- moveItem into a section that has the title already is an error
+- accents and emoji survive an edit
+- financial-calculator.md: an add then a delete in each section gives the file back (ROAD-9)
+- financial-calculator.md: an edit with the same values changes no byte (ROAD-9)
+- nexus.md: an add then a delete in each section gives the file back (ROAD-9)
+- nexus.md: an edit with the same values changes no byte (ROAD-9)
+- shifts.md: an add then a delete in each section gives the file back (ROAD-9)
+- shifts.md: an edit with the same values changes no byte (ROAD-9)
+- shopping.md: an add then a delete in each section gives the file back (ROAD-9)
+- shopping.md: an edit with the same values changes no byte (ROAD-9)
+- wardrobe.md: an add then a delete in each section gives the file back (ROAD-9)
+- wardrobe.md: an edit with the same values changes no byte (ROAD-9)
+- an edit that keeps the body rewrites only the first line, so sub-bullets stay (ROAD-6)
+- an edit that keeps a long hand-written body is not refused for its length
+- a move takes the lines of the item as they are, sub-bullets included (ROAD-6)
+- itemOf gives the title and the body of an item, or null
+- sectionsOf marks each later item with the title of an earlier one in its section (UI-11)
+- editItem changes the first of two items with one title when the title stays (UI-11)
+- SECTIONS has the order of the navigation
+- slideDirection is 1 for a slide to the left and -1 for a slide to the right
+- slideDirection is 0 for a short slide
+- slideDirection is 0 for a slide that is not horizontal
+- slideTo goes between the sections of the template
+- slideTo goes to the next section on a slide to the left
+- slideTo goes to the previous section on a slide to the right
+- slideTo stops at the first and at the last section
+- slideTo ignores a short slide and a slide that is not horizontal
+- slideTo ignores a view that is not a section
+- direction is 1 towards a later section and -1 towards an earlier one
+- direction is 0 for the same section and for a view that is not a section
+- slideTo skips the sections that are not in the given list
+- pressSection goes to another section (NAV-3)
+- pressSection on the section in view closes its open detail, and else does nothing (NAV-3)
+- the specification has rules
+- each rule identifier is defined one time
+- each prefix of a rule is in the prefix table of the index, and each prefix of the table has a rule
+- each rule that a text names is defined
+- each link to a document of the specification has its file
+- the index lists each document
+- the specification has the storage keys and the names of the caches
+- the cache prefix of sw.js is the slug of src/config.js
+- DSV-1 names each file of vendor/design-system/ (SOURCE.json)
+- the language document has each language and the fallback
+- each message key that the specification names is in the Spanish catalog
+- the module table has each module of src
+- a module imports only the modules that the module table gives it
+- the test table has each test file
+- every key starts with the slug of the app
+- no stored doc loads the empty doc
+- a stored doc loads normalized
+- a doc that is not valid is kept at <key>.corrupt and the empty doc loads
+- text that is not JSON is kept at <key>.corrupt
+- a broken storage loads the empty doc and a save returns false
+- a saved doc loads back
+- hasStoredDoc is true for a stored text that is not a valid doc, and false for none
+- an import of text that is not JSON is an error
+- an import of a file of another app is an error
+- an export imports back
+- the export file name has the slug, the local date and the time
+- loadLanguage returns the stored language when it is supported
+- loadLanguage returns null for no value and for an unsupported value
+- saveLanguage stores a language and null removes it
+- the language functions do not throw when the storage does
+- a preference is not part of the stored doc
+- loadHand returns the stored hand
+- loadHand returns right for no value and for an unknown value
+- saveHand stores left and right removes the key
+- the hand functions do not throw when the storage does
+- loadTheme returns the stored theme
+- loadTheme returns system for no value and for an unknown value
+- saveTheme stores light and dark and system removes the key
+- saveTheme removes the key for an unknown theme
+- the theme functions do not throw when the storage does
+- loadModules returns the stored ids that are modules
+- loadModules returns no module off for no value, bad JSON, a value that is not a list and unknown ids
+- saveModules stores the known ids and an empty list removes the key
+- the module functions do not throw when the storage does
+- loadOnboarded is true only when the flag is stored
+- loadOnboarded is true for a storage that throws, so the walkthrough does not show at each start
+- saveOnboarded stores the flag, and is false for a storage that throws
+- the token is a device preference under its own key (TOK-2)
+- a blank stored token reads as no token, and broken storage gives null and false
+- loadSeen gives the stored version, and null when there is none or the storage throws
+- saveSeen stores the version, and is false for a storage that throws
+- resetAll removes every key of the app, the corrupt copies and the token too, and keeps the keys of other apps (SET-2)
+- resetAll reports a storage that refuses the removal (SET-2)
+- localizeManifest takes the language, the name and the description of the text
+- localizeManifest keeps the short name and the other members
+- localizeManifest with no text returns the manifest as it is
+- localizeManifest ignores a member of the text that is not a non-empty string
+- localizeManifest does not change its input
+- SHELL has the release notes of each language, so they show offline (VER-21)
+- SHELL has the release notes modules (VER-21)
+- vendor/design-system/ has SOURCE.json with the version, the commit and the files
+- vendor/design-system/ holds the files of SOURCE.json and SOURCE.json only
+- each vendored file has the sha256 of SOURCE.json
+- SHELL of sw.js has each vendored stylesheet
+- SHELL caches the font of the design system
+- index.html links the shared stylesheet before styles.css
+- designs/index.html links the shared stylesheet before styles.css
+- a rule of styles.css with a shared selector follows an @extends block
+- an @extends block of styles.css names a shared component
+- parseVersion keeps the version and the date
+- parseVersion rejects a version that is not major.minor.patch
+- parseVersion rejects a date that is not valid
+- parseVersion rejects data that is not an object
+- compareVersions compares each part as a number
+- versionStatus is current when the deployed version is the running version
+- versionStatus is outdated when the deployed version is newer
+- versionStatus is current when the running version is newer than the deployed version
+- versionStatus is unknown when one side is missing
+- nextVersion adds one to the patch by default and takes the date of the bump
+- nextVersion sets the lower parts to zero for a minor and a major bump
+- nextVersion starts at 1.0.0 when there is no version
+- the update is offered once per start, only for a newer deploy
+- parseNotes gives each released version with its date and its notes, newest first
+- parseNotes gives no entry for an empty file or a file with only Unreleased
+- parseNotes skips a heading that is not a version and a date, and a version with no note
+- unseen gives the versions newer than the seen one
+- unseen gives nothing with no seen version, or a seen version that is the newest or newer
+- unseen compares versions by number
+- nextSeen shows the versions after the seen one and stores the newest of them
+- nextSeen stores the running version at a first start and shows nothing
+- nextSeen shows and stores nothing when the notes could not be read
+- nextSeen shows and stores nothing while another layer covers the screen
+- nextSeen shows no version newer than the running one, and stores the newest shown
+- nextSeen keeps an unseen running version for a later start when its notes are not cached yet
+- nextSeen never lowers the seen version, as after a downgrade
+- nextSeen stores nothing when there is nothing new
+- nextSeen stores the running version at a first start, also under the walkthrough or with no notes

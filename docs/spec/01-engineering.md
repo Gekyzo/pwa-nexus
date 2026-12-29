@@ -18,14 +18,20 @@
 | `src/queue.js` | The action queue, the roadmap as the screen shows it, and the sync of one repository | `roadmap`, `ideas` |
 | `src/projects.js` | The doc: the projects, the queue, their operations and validation | `config`, `queue` |
 | `src/cache.js` | The last roadmap read from each repository | `config` |
+| `src/catalog-seed.js` | The non-sensitive personal project inventory | nothing |
+| `src/catalog.js` | Local portfolio validation, search, overlap hints and entry operations | `config`, `catalog-seed` |
+| `src/atlas.js` | Pure search and sort of the project directory | nothing |
+| `src/atlas-route.js` | The parse and format of module and detail deep links | nothing |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
 | `src/ui/context.js` | The values that the views share, the toast, `render`, `commit` and `apply` | `projects`, `cache`, `storage`, `i18n`, `onboarding` |
+| `src/ui/atlas-art.js` | Deterministic local contour artwork for project covers and spotlight | `projects` |
+| `src/ui/catalog.js` | The local portfolio screen, pagination and its backup controls | `catalog`, `storage`, `atlas`, `ui/context` |
 | `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
-| `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
-| `src/ui/projects.js` | The Projects section: the project list and the roadmap of one project | `projects`, `roadmap`, `queue`, `i18n`, `ui/context`, `ui/nav`, `ui/sync` |
+| `src/ui/nav.js` | The navigation, the change and the slide of a section, and the live rail status | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
+| `src/ui/projects.js` | The Projects section: the directory and the roadmap of one project | `projects`, `roadmap`, `queue`, `i18n`, `atlas`, `ui/atlas-art`, `ui/context`, `ui/nav`, `ui/sync` |
 | `src/ui/item.js` | The item sheet of a roadmap or of an idea: add, edit, move and delete, and the undo of a delete | `ds/sheet`, `roadmap`, `queue`, `ui/context`, `ui/projects`, `ui/ideas`, `ui/sync` |
 | `src/ui/ideas.js` | The Ideas section: the list of ideas, the name sheet and the detail of one idea | `ds/sheet`, `ideas`, `roadmap`, `queue`, `cache`, `ui/context`, `ui/projects`, `ui/sync` |
 | `src/ui/sync.js` | The sync of all projects and of the ideas, its button and its state in the header | `github`, `queue`, `cache`, `ideas`, `ui/context` |
@@ -89,11 +95,13 @@ The doc keys are in [08-github-sync.md](08-github-sync.md). The device preferenc
 | Test file | Covers |
 |---|---|
 | `tests/roadmap.test.js` | The ROADMAP model, its operations and the fixtures of the real roadmaps (ROAD-1 … ROAD-9) |
+| `tests/atlas.test.js` | Atlas directory search and sort, local Portfolio pagination, and module/detail deep links |
 | `tests/ideas.test.js` | The ideas of IDEAS.md, their operations and the fixture of `tests/fixtures/ideas/` (IDEA-1 … IDEA-6) |
 | `tests/github.test.js` | The GitHub client with a fake fetch: base64, requests, typed errors (GH-1 … GH-5) |
 | `tests/queue.test.js` | The queue entries, the view text and the sync of a repository with a fake client (SYNC-1 … SYNC-7) |
 | `tests/projects.test.js` | The projects of the doc, their operations and the validation of the doc (PROJ-1, PROJ-2) |
 | `tests/cache.test.js` | The cache of the roadmaps and its validation (CACHE-1) |
+| `tests/catalog.test.js` | Inventory migration, duplicates, related work and local entry validation (CAT-1 … CAT-5) |
 | `tests/storage.test.js` | Load, save, the corrupt copy, export, import and the device preferences |
 | `tests/install.test.js` | The install offer states (INS-1) |
 | `tests/sw.test.js` | The manifest text that the worker puts in place (SW-13) |

@@ -5,6 +5,8 @@ import { intlTag } from '#i18n';
 import { $, el, ui, state, cache, t, lang, render, apply } from '#ui/context';
 import { setView } from '#ui/nav';
 import { committed } from '#ui/sync';
+import { directoryProjects } from '#atlas';
+import { coverOf, drawTerrain } from '#ui/atlas-art';
 
 // The handler of a tap on an item row: the item sheet sets it (UI-2).
 let itemHandler = () => {};
@@ -47,8 +49,10 @@ const projectIcon = (project) => {
 // A card of the home: the icon, the label and the line of UI-1. A tap opens the project.
 const projectCard = (project) => {
   const button = el('button', { className: 'project-card', type: 'button', onclick: () => openProject(project.repo) }, [
+    coverOf(project.repo),
     projectIcon(project),
     el('span', { className: 'project-card-name', textContent: project.label }),
+    el('span', { className: 'project-card-repo', textContent: project.repo }),
     el('small', { className: 'project-card-meta', textContent: metaOf(project) }),
   ]);
   if (ui.repo === project.repo) button.setAttribute('aria-current', 'true');
@@ -132,11 +136,21 @@ export const renderProjects = () => {
   const visible = ui.view === 'projects';
   $('projects').hidden = !visible;
   if (ui.repo !== null && !findProject(state, ui.repo)) ui.repo = null;
-  $('project-list').replaceChildren(...state.projects.map(projectCard));
+  const shown = directoryProjects(state.projects, $('find-project').value, $('sort-project').value);
+  $('project-list').replaceChildren(...shown.map(projectCard));
+  $('dir-count').textContent = String(shown.length);
+  $('no-repo').hidden = shown.length > 0 || state.projects.length === 0;
+  const spotlight = state.projects[0] ?? null;
+  $('feature').hidden = !spotlight || Boolean(ui.repo);
+  if (spotlight) {
+    $('spot-name').textContent = spotlight.label;
+    $('spot-desc').textContent = `${spotlight.repo} · ${metaOf(spotlight)}`;
+  }
   $('projects-empty').hidden = state.projects.length > 0;
   const project = ui.repo === null ? null : findProject(state, ui.repo);
   const roadmap = project ? roadmapOf(project.repo) : { sections: [] };
   renderHead(project);
+  $('detail-meta').textContent = project ? metaOf(project) : '';
   // The pane shows the roadmap alone below 840px, and beside the list from 840px (LAY-3).
   if (project) $('projects').dataset.detail = '';
   else delete $('projects').dataset.detail;
@@ -157,6 +171,10 @@ export const renderProjects = () => {
 };
 
 export const bind = () => {
+  drawTerrain($('terrain'));
+  $('spot-open').addEventListener('click', () => { if (state.projects[0]) openProject(state.projects[0].repo); });
+  $('find-project').addEventListener('input', render);
+  $('sort-project').addEventListener('change', render);
   $('roadmap-back').addEventListener('click', () => openProject(null));
   $('projects-add').addEventListener('click', () => {
     setView('settings');

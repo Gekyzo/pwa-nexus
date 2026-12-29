@@ -13,9 +13,11 @@
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
+    <div class="atlas-topline"><span class="atlas-brand" data-i18n="atlas.brand"></span><span class="atlas-crumb"><span data-i18n="atlas.workspace"></span><b id="atlas-current" class="atlas-current"></b></span></div>
     <header class="app-header">
       <div class="app-header-text">
         <h1 id="title" class="app-header-title"></h1>
+        <p id="intro" class="atlas-intro"></p>
         <p id="subtitle" class="app-header-subtitle"></p>
       </div>
       <div id="sync-progress" class="sync-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-attr="aria-label:sync.progress" hidden><span class="sync-progress-bar"></span></div>
@@ -29,9 +31,15 @@
     <main>
       <section id="projects" class="pane">
         <div class="pane-list">
-          <div class="cluster">
+          <div id="feature" class="atlas-feature">
+            <div class="feature-text"><span class="feature-eyebrow" data-i18n="atlas.spotlight"></span><h2 id="spot-name" class="feature-name"></h2><p id="spot-desc" class="feature-description"></p><button id="spot-open" class="button primary" type="button" data-i18n="atlas.openRoadmap"></button></div>
+            <canvas id="terrain" class="terrain" aria-hidden="true"></canvas>
+          </div>
+          <div class="directory"><div class="directory-heading"><h2 class="directory-title" data-i18n="atlas.directory"></h2><span id="dir-count" class="directory-count"></span></div><div class="directory-tools"><input id="find-project" class="input" type="search" autocomplete="off" data-i18n-attr="placeholder:atlas.find,aria-label:atlas.find"><select id="sort-project" class="select" data-i18n-attr="aria-label:atlas.sort"><option value="default" data-i18n="atlas.indexOrder"></option><option value="az" data-i18n="atlas.az"></option><option value="za" data-i18n="atlas.za"></option></select></div></div>
+          <div class="cluster atlas-sync">
             <button id="sync" class="button outline" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#refresh"/></svg><span data-i18n="sync.run"></span></button>
           </div>
+          <p id="no-repo" class="empty-state inline" data-i18n="atlas.noResults" hidden></p>
           <ul id="project-list" class="project-cards"></ul>
           <div id="projects-empty" class="empty-state" hidden>
             <p data-i18n="projects.empty"></p>
@@ -45,6 +53,7 @@
             <span id="project-head-repo" class="project-head-repo"></span>
             <a id="project-link" class="button outline" target="_blank" rel="noopener" data-i18n="project.open"></a>
           </header>
+          <p id="detail-meta" class="detail-meta"></p>
           <input id="roadmap-search" class="input raised filter" type="search" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:roadmap.search,aria-label:roadmap.search" hidden>
           <p id="roadmap-empty" class="empty-state inline"></p>
           <div id="roadmap-stale"></div>
@@ -73,6 +82,46 @@
           <div id="idea-stale"></div>
           <ul id="idea-parts" class="item-list"></ul>
         </article>
+      </section>
+
+      <section id="catalog" class="catalog-screen" data-active="false" hidden>
+        <div class="catalog-toolbar">
+          <p class="list-row-meta" data-i18n="catalog.local"></p>
+          <div class="input-row">
+            <input id="catalog-search" class="input" type="search" autocomplete="off" data-i18n-attr="placeholder:catalog.search,aria-label:catalog.search">
+            <select id="catalog-filter" class="select" data-i18n-attr="aria-label:catalog.filter"></select>
+          </div>
+          <div class="cluster">
+            <button id="catalog-add" class="button primary" type="button" data-i18n="catalog.new"></button>
+            <button id="catalog-export" class="button outline" type="button" data-i18n="catalog.export"></button>
+            <button id="catalog-import" class="button outline" type="button" data-i18n="catalog.import"></button>
+          </div>
+          <p id="catalog-count" class="list-row-meta"></p>
+        </div>
+        <form id="catalog-form" class="catalog-form" hidden>
+          <h2 id="catalog-form-title" class="catalog-title"></h2>
+          <div class="catalog-fields">
+            <label class="catalog-field"><span data-i18n="catalog.kind"></span><select id="catalog-kind-edit" class="select"></select></label>
+            <label class="catalog-field"><span data-i18n="catalog.name"></span><input id="catalog-name" class="input" type="text" maxlength="80" required></label>
+            <label class="catalog-field"><span data-i18n="catalog.summary"></span><textarea id="catalog-summary" class="input" maxlength="500" rows="3"></textarea></label>
+            <label class="catalog-field"><span data-i18n="catalog.family"></span><input id="catalog-family" class="input" type="text" maxlength="60"></label>
+            <label class="catalog-field"><span data-i18n="catalog.path"></span><input id="catalog-path" class="input" type="text" maxlength="200"></label>
+            <label class="catalog-field"><span data-i18n="catalog.repo"></span><input id="catalog-repo" class="input" type="text" maxlength="120"></label>
+          </div>
+          <div id="catalog-similar-wrap" class="catalog-similar-wrap" hidden>
+            <h3 data-i18n="catalog.related"></h3>
+            <ul id="catalog-similar" class="catalog-similar"></ul>
+          </div>
+          <div class="cluster">
+            <button class="button primary" type="submit" data-i18n="catalog.save"></button>
+            <button id="catalog-cancel" class="button outline" type="button" data-i18n="catalog.cancel"></button>
+            <button id="catalog-delete" class="button outline danger" type="button" data-i18n="catalog.delete"></button>
+          </div>
+        </form>
+        <p id="catalog-empty" class="empty-state inline" data-i18n="catalog.empty" hidden></p>
+        <ul id="catalog-list" class="item-list"></ul>
+        <nav id="catalog-pager" class="catalog-pager" data-i18n-attr="aria-label:catalog.pages" hidden><button id="catalog-prev" class="button outline" type="button" data-i18n="catalog.previous"></button><span id="catalog-page-count" aria-live="polite"></span><button id="catalog-next" class="button outline" type="button" data-i18n="catalog.next"></button></nav>
+        <input id="catalog-import-file" type="file" accept="application/json,.json" hidden>
       </section>
 
       <section id="settings" class="settings" hidden>
@@ -141,6 +190,11 @@
     <button id="fab" class="fab" type="button" data-i18n-attr="aria-label:item.add">+</button>
 
     <nav class="nav-bar" data-i18n-attr="aria-label:nav.label">
+      <div class="nav-brand" aria-hidden="true"><span class="nav-brand-mark" data-i18n="atlas.mark"></span><span data-i18n="atlas.name"></span></div>
+      <button class="nav-item" type="button" data-view="catalog">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#portfolio"/></svg>
+        <span data-i18n="nav.catalog"></span>
+      </button>
       <button class="nav-item" type="button" data-view="projects">
         <svg class="icon" aria-hidden="true"><use href="icons.svg#note"/></svg>
         <span data-i18n="nav.projects"></span>
@@ -153,6 +207,7 @@
         <svg class="icon" aria-hidden="true"><use href="icons.svg#settings"/></svg>
         <span data-i18n="nav.settings"></span>
       </button>
+      <p class="nav-foot" role="status" aria-live="polite"><span id="nav-status-dot" class="nav-status-dot" aria-hidden="true"></span><span id="nav-status-text" class="nav-foot-text" data-i18n="atlas.personal"></span></p>
     </nav>
 
     <div id="whatsnew-sheet" class="sheet-layer" hidden>
@@ -234,6 +289,12 @@
       {
         "imports": {
           "#app": "./src/app.js",
+          "#atlas": "./src/atlas.js",
+          "#atlas-route": "./src/atlas-route.js",
+          "#ui/atlas-art": "./src/ui/atlas-art.js",
+          "#catalog": "./src/catalog.js",
+          "#catalog-seed": "./src/catalog-seed.js",
+          "#ui/catalog": "./src/ui/catalog.js",
           "#config": "./src/config.js",
           "#roadmap": "./src/roadmap.js",
           "#ideas": "./src/ideas.js",

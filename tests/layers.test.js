@@ -56,7 +56,7 @@ test('only the owner assigns a shared value', () => {
 });
 
 test('SHELL of sw.js has each module of src', () => {
-  const shell = [...read('sw.js').matchAll(/'\.\/src\/([\w/]+)\.js'/g)].map(([, name]) => name);
+  const shell = [...read('sw.js').matchAll(/'\.\/src\/([\w/-]+)\.js'/g)].map(([, name]) => name);
   assert.deepEqual(modules.filter((name) => !shell.includes(name)), []);
 });
 

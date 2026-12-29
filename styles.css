@@ -1,5 +1,60 @@
 @layer tokens, base, components, layouts, screens;
 
+@layer tokens {
+  :root {
+    --bg: light-dark(#f8f8f2, #16231e);
+    --surface: light-dark(#fffefa, #1d2c25);
+    --surface-2: light-dark(#f0f1e8, #26382e);
+    --text: light-dark(#1d3028, #ebf0e2);
+    --muted: light-dark(#58695f, #b3beb0);
+    --line: light-dark(#cdd3c6, #425347);
+    --control: light-dark(#b6c2b5, #597060);
+    --primary: light-dark(#204a3b, #c7e5b7);
+    --on-primary: light-dark(#fffefa, #16231e);
+    --done: light-dark(#527a43, #b3db8d);
+    --done-soft: light-dark(#dee7d4, #344b3b);
+    --ink: var(--primary);
+    --on-ink: var(--on-primary);
+    --secondary: light-dark(#dee7d4, #344b3b);
+    --danger: light-dark(#934030, #ffa99b);
+    --sidebar-width: 210px;
+    --rail-width: 0px;
+    --frame-side: 0px;
+    --page-max: 100%;
+    --atlas-side: clamp(16px, 4vw, 70px);
+    --atlas-title: clamp(34px, 3.8vw, 60px);
+    --atlas-topline-height: 61px;
+    --atlas-topline-mobile: 53px;
+    --atlas-dot: 7px;
+    --atlas-mark: 36px;
+    --atlas-feature-height: 200px;
+    --atlas-feature-mobile-height: 165px;
+    --atlas-terrain-height: 180px;
+    --atlas-search-width: 165px;
+    --atlas-sort-width: 118px;
+    --atlas-catalog-filter-width: 150px;
+    --atlas-catalog-width: 1000px;
+    --atlas-settings-width: 760px;
+    --atlas-bottom-space: 90px;
+    --atlas-feature-radius: 10px;
+    --atlas-brand-size: 28px;
+    --atlas-spot-title: 48px;
+    --atlas-spot-mobile: 34px;
+    --atlas-card-title: 21px;
+    --atlas-card-mobile: 18px;
+    --atlas-directory-title: 23px;
+    --atlas-small: 11px;
+    --atlas-tiny: 10px;
+    --atlas-forest: #214d40;
+    --atlas-feature-ink: #f5f7df;
+    --atlas-feature-label: #dcf2ac;
+    --atlas-feature-sub: #d6e5d6;
+    --atlas-feature-button: #d9edab;
+    --atlas-feature-button-ink: #203e30;
+  }
+  @media (min-width: 600px) { :root { --rail-width: var(--sidebar-width); } }
+}
+
 @layer base {
   body {
     margin: 0;
@@ -118,7 +173,9 @@
      @scope projects
      @summary The home of Projects: two columns of cards, each with the icon of the app, its label and the line of UI-1. A tap opens the project.
      @part project-card       One card: a button across its cell.
+     @part cover              A deterministic topographic cover generated locally from the repository name.
      @part project-card-name  The label of the project, cut with an ellipsis.
+     @part project-card-repo  The owner and repository name.
      @part project-card-meta  The item count, the waiting actions and the last sync, muted.
      @state aria-current      The project open beside the list, from 840px.
      @example <ul class="project-cards"><li><button class="project-card" type="button"><span class="project-icon" aria-hidden="true"><span>A</span></span><span class="project-card-name">Attire</span><small class="project-card-meta">12 items · Not synced yet</small></button></li></ul> */
@@ -626,4 +683,232 @@
   .art-on-solid {
     stroke: var(--on-done);
   }
+}
+
+@layer screens {
+  /* @component catalog-screen
+     @scope catalog
+     @summary The local portfolio screen.
+     @example <section class="catalog-screen">Portfolio</section> */
+  .catalog-screen {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+  /* @component catalog-toolbar
+     @scope catalog
+     @summary Search, filter and backup actions above the portfolio.
+     @example <div class="catalog-toolbar">Search and filter</div> */
+  .catalog-toolbar, .catalog-form {
+    margin: var(--space-3);
+  }
+  .catalog-toolbar .list-row-meta {
+    color: var(--muted);
+    font-size: var(--text-s);
+  }
+  .catalog-toolbar .input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .catalog-toolbar .input-row .input,
+  .catalog-toolbar .input-row .select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  /* @component catalog-form
+     @scope catalog
+     @summary The entry editor and its related-work hints.
+     @example <form class="catalog-form">Entry editor</form> */
+  .catalog-form {
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+  }
+  /* @component catalog-title
+     @scope catalog
+     @summary The title of the portfolio entry editor.
+     @example <h2 class="catalog-title">New entry</h2> */
+  .catalog-title {
+    margin: 0 0 var(--space-3);
+  }
+  /* @component catalog-fields
+     @scope catalog
+     @summary Labels and controls of the entry editor.
+     @example <div class="catalog-fields">Fields</div> */
+  .catalog-fields {
+    display: grid;
+    gap: var(--space-3);
+  }
+  /* @component catalog-field
+     @scope catalog
+     @summary One labeled field in the portfolio editor.
+     @example <label class="catalog-field"><span>Name</span><input class="input"></label> */
+  .catalog-field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .catalog-fields .input, .catalog-fields .select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  /* @component catalog-similar-wrap
+     @scope catalog
+     @summary Related work shown while naming an entry.
+     @example <div class="catalog-similar-wrap">Related work</div> */
+  .catalog-similar-wrap {
+    margin-block: var(--space-3);
+  }
+  /* @component catalog-similar
+     @scope catalog
+     @summary Names of related entries.
+     @example <ul class="catalog-similar"><li>Bodega</li></ul> */
+  .catalog-similar {
+    padding-inline-start: var(--space-5);
+  }
+  .catalog-form .cluster {
+    margin-block-start: var(--space-3);
+  }
+}
+
+@layer screens {
+  /* @component atlas-shell
+     @scope app
+     @summary The Project Atlas page frame, desktop rail, and phone thumb bar.
+     @part atlas-topline The breadcrumb at the top of the page.
+     @part atlas-brand The phone brand.
+     @part atlas-crumb The desktop breadcrumb.
+     @part atlas-current The active module in the breadcrumb.
+     @part atlas-intro The module introduction.
+     @part atlas-sync The sync row below directory controls.
+     @part nav-brand-mark The mark in the desktop rail.
+     @part nav-status-dot The rail status ornament.
+     @example <div class="atlas-topline"><span class="atlas-brand">Nexus</span></div> */
+  .atlas-topline {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: var(--atlas-topline-mobile);
+    margin-inline: var(--atlas-side);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+  .atlas-topline .atlas-crumb { display: none; align-items: center; gap: var(--space-3); }
+  .atlas-current::before { content: '/'; margin-right: var(--space-3); color: var(--muted); }
+  .atlas-topline .atlas-crumb b { color: var(--text); font-weight: var(--weight-medium); }
+  .atlas-brand { display: block; margin-right: auto; font-size: var(--atlas-directory-title); font-weight: var(--weight-medium); letter-spacing: -.06em; }
+  .app-header {
+    flex: none;
+    margin: 0 var(--atlas-side);
+    padding: var(--space-7) 0 var(--space-6);
+    border: 0;
+  }
+  .app-header-title {
+    font-size: var(--atlas-title);
+    font-weight: var(--weight-medium);
+    line-height: 1.05;
+    letter-spacing: -.068em;
+    white-space: normal;
+  }
+  .atlas-intro { margin: var(--space-2) 0 0; color: var(--muted); }
+  .app-header-subtitle { margin-top: var(--space-2); }
+  main { padding: 0 var(--atlas-side) var(--atlas-bottom-space); }
+  .nav-bar { background: var(--surface-2); }
+  .nav-status-dot { width: var(--atlas-dot); height: var(--atlas-dot); border-radius: 50%; background: var(--done); }
+  .nav-status-dot[data-status='pending'] { background: var(--warning); }
+  .nav-status-dot[data-status='offline'] { background: var(--muted); }
+  .nav-brand-mark { display: grid; place-items: center; width: var(--atlas-mark); height: var(--atlas-mark); border-radius: var(--radius-m); background: var(--primary); color: var(--on-primary); font-size: var(--text-xl); }
+  @media (min-width: 600px) {
+    .nav-bar { width: var(--rail-width); justify-content: flex-start; gap: var(--space-2); padding: var(--space-7) var(--space-3) var(--space-5); background: var(--surface-2); }
+    .nav-brand { display: flex; order: -2; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) calc(var(--space-6) * 2); font-size: var(--atlas-brand-size); letter-spacing: -.06em; font-weight: var(--weight-medium); }
+    .nav-item { width: 100%; height: auto; min-height: var(--tap); flex-direction: row; justify-content: flex-start; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); font-size: var(--text-m); text-align: left; }
+    .nav-item[data-view='projects'] { order: -1; }
+    .nav-item[data-view='settings'] { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); border-radius: 0; }
+    .nav-item[aria-current='page'] { background: var(--secondary); }
+    .nav-item[aria-current='page'] .icon { padding: 0; background: none; }
+    .nav-bar > .nav-foot:not([hidden]) { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); padding: var(--space-3); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--atlas-small); }
+    .nav-foot-text { display: inline; }
+  }
+  /* @component atlas-feature
+     @scope projects
+     @summary Repository spotlight with local contour artwork and live project metadata.
+     @part feature-text The spotlight copy.
+     @part feature-eyebrow The spotlight label.
+     @part feature-name The project name.
+     @part feature-description The project repository and current status.
+     @part terrain The contour canvas.
+     @example <div class="atlas-feature"><div class="feature-text"><h2 class="feature-name">Project</h2></div></div> */
+  .atlas-feature { display: grid; grid-template-columns: 56% 44%; min-height: var(--atlas-feature-mobile-height); overflow: hidden; border-radius: var(--atlas-feature-radius); background: var(--atlas-forest); color: var(--atlas-feature-ink); }
+  .feature-text { position: relative; z-index: 1; align-self: center; padding: var(--space-4); }
+  .feature-eyebrow { color: var(--atlas-feature-label); font-family: var(--font-mono); font-size: var(--atlas-tiny); letter-spacing: .13em; text-transform: uppercase; }
+  .feature-eyebrow::before { content: '●'; margin-right: var(--space-2); }
+  .feature-name { margin: var(--space-2) 0 var(--space-1); font: italic var(--atlas-spot-mobile)/1.04 Georgia, serif; letter-spacing: -.045em; overflow-wrap: anywhere; }
+  .feature-description { max-width: 36ch; color: var(--atlas-feature-sub); font-size: var(--text-s); overflow-wrap: anywhere; }
+  .feature-text .button { margin-top: var(--space-4); background: var(--atlas-feature-button); color: var(--atlas-feature-button-ink); border-color: var(--atlas-feature-button); }
+  .terrain { width: 100%; height: 100%; min-height: var(--atlas-feature-mobile-height); object-fit: cover; }
+  /* @component directory
+     @scope projects
+     @summary Searchable, sortable repository index.
+     @part directory-heading The title and count.
+     @part directory-title The title.
+     @part directory-count The live number of matching projects.
+     @part directory-tools Search and sort controls.
+     @example <div class="directory"><h2 class="directory-title">Project directory</h2></div> */
+  .directory { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin: var(--space-7) 0 var(--space-4); }
+  .directory-heading, .directory-tools { display: flex; align-items: center; gap: var(--space-2); }
+  .directory-title { margin: 0; font-size: var(--atlas-directory-title); letter-spacing: -.04em; }
+  .directory-count { padding: 1px var(--space-2); border-radius: var(--radius-pill); background: var(--secondary); font-family: var(--font-mono); font-size: var(--text-xs); }
+  .directory-tools .input { width: var(--atlas-search-width); }
+  .directory-tools .select { width: var(--atlas-sort-width); }
+  .directory-tools { max-width: 100%; }
+  .atlas-sync { margin: 0 0 var(--space-4); }
+  .project-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); padding: 0; }
+  .project-card { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding: 0; overflow: hidden; border-radius: var(--radius-m); background: var(--surface); }
+  .project-card:hover { border-color: var(--primary); }
+  .project-card .cover { display: block; width: 100%; aspect-ratio: 3.75; object-fit: cover; border-bottom: 1px solid var(--line); }
+  .project-card .project-icon { display: none; }
+  .project-card-name { margin: var(--space-3) var(--space-3) 0; font-size: var(--atlas-card-title); font-weight: var(--weight-medium); letter-spacing: -.035em; }
+  .project-card-repo { margin: 0 var(--space-3) var(--space-3); color: var(--muted); font: var(--atlas-small) var(--font-mono); overflow-wrap: anywhere; }
+  .project-card-meta { display: block; margin-top: auto; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); font-size: var(--atlas-small); }
+  .pane { max-width: none; }
+  .pane-back { display: inline-flex; margin-bottom: var(--space-4); }
+  .pane-detail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); }
+  .pane[data-detail] > .pane-detail { padding: var(--space-5); }
+  /* @component detail-meta
+     @scope projects
+     @summary The selected roadmap's live item, queue and sync status.
+     @example <p class="detail-meta">4 items</p> */
+  .detail-meta { margin: 0 0 var(--space-4); color: var(--muted); font-size: var(--text-s); }
+  .catalog-screen { max-width: var(--atlas-catalog-width); }
+  .catalog-toolbar, .catalog-form { margin-inline: 0; }
+  .catalog-toolbar { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
+  .catalog-toolbar .input-row { grid-template-columns: minmax(0, 1fr) var(--atlas-catalog-filter-width); }
+  /* @component catalog-pager
+     @scope catalog
+     @summary Previous and next controls for twelve local portfolio entries per page.
+     @example <nav class="catalog-pager"><button class="button outline">Previous</button></nav> */
+  .catalog-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-4) 0; color: var(--muted); font-size: var(--text-s); }
+  .settings { max-width: var(--atlas-settings-width); }
+  .settings .list-group-head { color: var(--muted); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .1em; text-transform: uppercase; }
+  @media (min-width: 840px) {
+    .pane { display: block; }
+    .pane > .pane-detail { display: none; }
+    .pane[data-detail] > .pane-list { display: none; }
+    .pane[data-detail] > .pane-detail { display: block; position: static; margin: 0; }
+  }
+  @media (min-width: 600px) {
+    .atlas-brand { display: none; }
+    .atlas-topline { min-height: var(--atlas-topline-height); }
+    .atlas-topline .atlas-crumb { display: flex; }
+    .atlas-feature { grid-template-columns: 45% 55%; min-height: var(--atlas-feature-height); }
+    .feature-text { padding: var(--space-6) var(--space-7); }
+    .feature-name { font: italic var(--atlas-spot-title)/1.04 Georgia, serif; }
+    .terrain { min-height: var(--atlas-terrain-height); }
+  }
+  @media (min-width: 840px) { .directory { flex-direction: row; align-items: center; } }
+  @media (min-width: 1024px) { .project-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 }

@@ -6,7 +6,7 @@ import { SECTIONS, direction, pressSection, slideDirection, slideTo } from '#sec
 const FIVE = ['a', 'b', 'c', 'd', 'settings'];
 
 test('SECTIONS has the order of the navigation', () => {
-  assert.deepEqual(SECTIONS, ['projects', 'ideas', 'settings']);
+  assert.deepEqual(SECTIONS, ['catalog', 'projects', 'ideas', 'settings']);
 });
 
 test('slideDirection is 1 for a slide to the left and -1 for a slide to the right', () => {
@@ -46,7 +46,7 @@ test('slideTo goes to the previous section on a slide to the right', () => {
 });
 
 test('slideTo stops at the first and at the last section', () => {
-  assert.equal(slideTo('projects', 200, 0), null);
+  assert.equal(slideTo('catalog', 200, 0), null);
   assert.equal(slideTo('settings', -200, 0), null);
 });
 
