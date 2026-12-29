@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.1.23 - 2026-12-29
+
 - **Project Atlas** gives Projects an illustrated directory, a spotlight and search and sorting. Open one roadmap at a time; the navigation adapts to your screen, and Back and Forward follow your selection.
 - Portfolio can filter by type and shows long lists in pages.
 - **Portfolio** brings your personal apps, projects and ideas into one searchable list. Add an idea without a repository, see related work while naming it, and export or import a JSON backup. Portfolio stays on this device.
