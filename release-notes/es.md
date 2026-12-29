@@ -4,6 +4,8 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- **Atlas de proyectos** presenta un directorio ilustrado con búsqueda, ordenación y un proyecto destacado. Abre una hoja de ruta cada vez; la navegación se adapta a la pantalla y los botones Atrás y Adelante conservan la selección.
+- El portafolio permite filtrar por tipo y divide las listas largas en páginas.
 - **Portafolio** reúne tus apps, proyectos e ideas personales en una lista con búsqueda. Añade ideas sin repositorio, consulta trabajos relacionados al darles nombre y exporta o importa una copia JSON. El portafolio se guarda en este dispositivo.
 - Spinach se une a los proyectos. Aparece al final de tu lista tras la actualización.
 
