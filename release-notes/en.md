@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.1.25 - 2026-12-30
+
 - Filter Projects by suite. Choose **Orbit** to see Calendar. The spotlight has been removed.
 - **Calendar** joins Projects and appears under the same name in Portfolio.
 

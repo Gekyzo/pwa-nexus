@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.1.25 - 2026-12-30
+
 - Filtra los proyectos por suite. Elige **Orbit** para ver Calendar. Se ha eliminado el proyecto destacado.
 - **Calendar** se une a Proyectos y aparece con el mismo nombre en el portafolio.
 
