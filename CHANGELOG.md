@@ -4,7 +4,8 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- Replace the project spotlight with a suite filter. Orbit includes Calendar.
+- Add `Gekyzo/calendar` to default projects and update the existing calendar-2.0 Portfolio entry.
 
 ## 0.1.24 - 2026-12-30
 

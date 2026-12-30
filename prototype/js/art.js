@@ -53,69 +53,6 @@ const AtlasArt = (() => {
       ctx.stroke();
     }
   }
-  function hero() {
-    const c = document.querySelector("#terrain");
-    c.width = 1000;
-    c.height = 420;
-    const g = c.getContext("2d");
-    g.scale(2, 2);
-    g.fillStyle = "#214d40";
-    g.fillRect(0, 0, 500, 210);
-    map(g, 500, 210, 7, "#56806a", 0.106);
-    g.strokeStyle = "#c2dba1";
-    g.lineWidth = 0.5;
-    g.globalAlpha = 0.4;
-    for (let x = 14; x < 500; x += 42)
-      for (let y = 14; y < 210; y += 42) {
-        g.beginPath();
-        g.moveTo(x - 3, y);
-        g.lineTo(x + 3, y);
-        g.moveTo(x, y - 3);
-        g.lineTo(x, y + 3);
-        g.stroke();
-      }
-    g.globalAlpha = 1;
-    const pts = [
-      [75, 158],
-      [128, 146],
-      [166, 107],
-      [224, 120],
-      [266, 84],
-      [314, 96],
-      [352, 62],
-      [401, 49],
-    ];
-    g.strokeStyle = "#d5f07c";
-    g.lineWidth = 2;
-    g.setLineDash([4, 4]);
-    g.beginPath();
-    pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-    g.stroke();
-    g.setLineDash([]);
-    for (const i of [0, 3, 7]) {
-      const [x, y] = pts[i];
-      g.fillStyle = "#d5f07c";
-      g.beginPath();
-      g.arc(x, y, 4.5, 0, 7);
-      g.fill();
-      g.beginPath();
-      g.arc(x, y, 9, 0, 7);
-      g.lineWidth = 1;
-      g.stroke();
-    }
-    g.font = "9px monospace";
-    g.fillStyle = "#d9e8ca";
-    g.fillText("A", 61, 174);
-    g.fillText("B", 230, 139);
-    g.fillText("C", 412, 52);
-    g.fillText("N", 468, 26);
-    g.beginPath();
-    g.moveTo(470, 32);
-    g.lineTo(467, 42);
-    g.lineTo(473, 42);
-    g.closePath();
-    g.fill();
-  }
   const glyphs = [
     "M4 10h24l-3 15H7z M10 10l5-7m7 7-5-7 M12 14l1 7m6-7-1 7",
     "M12 5l-8 5 4 7 4-2v12h10V15l3 2 4-7-8-5q-4 5-9 0z",
@@ -128,6 +65,7 @@ const AtlasArt = (() => {
     "M4 7q7-3 12 2 5-5 12-2v17q-7-3-12 2-5-5-12-2z M16 9v17",
     "M4 14v6m4-10v14m4-7h10m3-7v14m4-10v6",
     "M6 22q-5-16 21-18 2 21-18 20m-3 4 16-17",
+    "M5 7h22v20H5z M10 4v6m12-6v6M5 13h22M11 20l3 3 7-7",
   ];
   function stamp(repo) {
     const i = Math.max(0, AtlasSim.repos.indexOf(repo));
@@ -165,5 +103,5 @@ const AtlasArt = (() => {
     img.alt = "";
     return img;
   }
-  return { stamp, hero };
+  return { stamp };
 })();

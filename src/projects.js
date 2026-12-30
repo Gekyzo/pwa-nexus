@@ -20,6 +20,7 @@ export const DEFAULT_PROJECTS = [
   { repo: 'Gekyzo/pwa-learning-swe', label: 'LearnSWE' },
   { repo: 'Gekyzo/pwa-training-routines', label: 'Routines' },
   { repo: 'Gekyzo/pwa-foodie', label: 'Spinach' },
+  { repo: 'Gekyzo/calendar', label: 'Calendar' },
 ];
 
 // The default projects that a doc saved before `defaults` existed was offered (PROJ-4).

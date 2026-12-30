@@ -1,6 +1,6 @@
 # Nexus · Project atlas
 
-Open **index.html** directly in a modern browser. For local HTTP and offline shell caching, serve this directory (for example, `python3 -m http.server 8000 --bind 127.0.0.1`) and visit the printed address. The files are ready to use without a build or installation.
+From the repository root, run `npm run prototype` and open [the preview](http://127.0.0.1:4817/). You can also open **index.html** directly without offline caching. Follow the [prototype-first workflow](../AGENTS.md) for every UX or UI change.
 
 1. Open **Bodega → Open roadmap**. Add an item to **Up next** and select another repository with that section. Open the second project to see the same addition.
 2. Open **Review → Simulation → Offline queue**. Edit a cached item. Switch back to **Connected workspace** to replay the queue.

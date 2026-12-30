@@ -1,5 +1,5 @@
 // Cache only the proposal shell, even when served alongside another application.
-const cacheName = "nexus-atlas-shell-v1-" + self.registration.scope;
+const cacheName = "nexus-atlas-shell-v2-" + self.registration.scope;
 const assets = [
   "index.html",
   "atlas.css",

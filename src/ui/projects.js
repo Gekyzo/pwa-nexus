@@ -5,8 +5,8 @@ import { intlTag } from '#i18n';
 import { $, el, ui, state, cache, t, lang, render, apply } from '#ui/context';
 import { setView } from '#ui/nav';
 import { committed } from '#ui/sync';
-import { directoryProjects } from '#atlas';
-import { coverOf, drawTerrain } from '#ui/atlas-art';
+import { directoryProjects, SUITES } from '#atlas';
+import { coverOf } from '#ui/atlas-art';
 
 // The handler of a tap on an item row: the item sheet sets it (UI-2).
 let itemHandler = () => {};
@@ -136,16 +136,10 @@ export const renderProjects = () => {
   const visible = ui.view === 'projects';
   $('projects').hidden = !visible;
   if (ui.repo !== null && !findProject(state, ui.repo)) ui.repo = null;
-  const shown = directoryProjects(state.projects, $('find-project').value, $('sort-project').value);
+  const shown = directoryProjects(state.projects, $('find-project').value, $('sort-project').value, $('suite-project').value);
   $('project-list').replaceChildren(...shown.map(projectCard));
   $('dir-count').textContent = String(shown.length);
   $('no-repo').hidden = shown.length > 0 || state.projects.length === 0;
-  const spotlight = state.projects[0] ?? null;
-  $('feature').hidden = !spotlight || Boolean(ui.repo);
-  if (spotlight) {
-    $('spot-name').textContent = spotlight.label;
-    $('spot-desc').textContent = `${spotlight.repo} · ${metaOf(spotlight)}`;
-  }
   $('projects-empty').hidden = state.projects.length > 0;
   const project = ui.repo === null ? null : findProject(state, ui.repo);
   const roadmap = project ? roadmapOf(project.repo) : { sections: [] };
@@ -171,8 +165,9 @@ export const renderProjects = () => {
 };
 
 export const bind = () => {
-  drawTerrain($('terrain'));
-  $('spot-open').addEventListener('click', () => { if (state.projects[0]) openProject(state.projects[0].repo); });
+  const filter = $('suite-project');
+  for (const { id, name } of SUITES) filter.add(new Option(name, id), filter.options.length - 1);
+  filter.addEventListener('change', render);
   $('find-project').addEventListener('input', render);
   $('sort-project').addEventListener('change', render);
   $('roadmap-back').addEventListener('click', () => openProject(null));

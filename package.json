@@ -14,6 +14,7 @@
   "scripts": {
     "test": "node --test",
     "serve": "python3 -m http.server 8080",
+    "prototype": "python3 -m http.server 4817 --bind 127.0.0.1 --directory prototype",
     "icons": "node scripts/make-icons.mjs",
     "hooks": "git config core.hooksPath .githooks",
     "release": "node scripts/release.mjs",

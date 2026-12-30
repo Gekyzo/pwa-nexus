@@ -37,3 +37,13 @@ test('module and detail routes round trip and reject malformed paths (NAV-001)',
   ]) assert.deepEqual(parsePath(pathOf(route)), route);
   for (const hash of ['#/projects/%broken', '#/settings/extra', '#/unknown', '#/projects/']) assert.equal(parsePath(hash), null);
 });
+
+test('suite membership follows the repository and combines with search and sort', () => {
+  const calendar = { repo: 'gekyzo/Calendar', label: 'Agenda' };
+  const entries = [...projects, calendar, { repo: 'other/calendar', label: 'Calendar' }];
+  assert.deepEqual(directoryProjects(entries, '', 'default', 'orbit'), [calendar]);
+  assert.deepEqual(directoryProjects(entries, 'agenda', 'az', 'orbit'), [calendar]);
+  assert.deepEqual(directoryProjects(entries, 'owner', 'az', 'orbit'), []);
+  assert.deepEqual(directoryProjects(entries, 'owner', 'az', 'none'), [projects[1], projects[0]]);
+  assert.deepEqual(directoryProjects(entries, 'calendar'), entries.slice(-2));
+});

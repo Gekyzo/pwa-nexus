@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
     <title>Hojas de ruta - Nexus</title>
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <link rel="icon" href="./icons/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <link rel="stylesheet" href="./vendor/design-system/design-system.css">
     <link rel="stylesheet" href="./styles.css">
@@ -31,11 +31,24 @@
     <main>
       <section id="projects" class="pane">
         <div class="pane-list">
-          <div id="feature" class="atlas-feature">
-            <div class="feature-text"><span class="feature-eyebrow" data-i18n="atlas.spotlight"></span><h2 id="spot-name" class="feature-name"></h2><p id="spot-desc" class="feature-description"></p><button id="spot-open" class="button primary" type="button" data-i18n="atlas.openRoadmap"></button></div>
-            <canvas id="terrain" class="terrain" aria-hidden="true"></canvas>
+          <div class="directory">
+            <div class="directory-heading">
+              <h2 class="directory-title" data-i18n="atlas.directory"></h2>
+              <span id="dir-count" class="directory-count"></span>
+            </div>
+            <div class="directory-tools">
+              <input id="find-project" class="input" type="search" autocomplete="off" data-i18n-attr="placeholder:atlas.find,aria-label:atlas.find">
+              <select id="suite-project" class="select" data-i18n-attr="aria-label:atlas.suite">
+                <option value="" data-i18n="atlas.allSuites"></option>
+                <option value="none" data-i18n="atlas.noSuite"></option>
+              </select>
+              <select id="sort-project" class="select" data-i18n-attr="aria-label:atlas.sort">
+                <option value="default" data-i18n="atlas.indexOrder"></option>
+                <option value="az" data-i18n="atlas.az"></option>
+                <option value="za" data-i18n="atlas.za"></option>
+              </select>
+            </div>
           </div>
-          <div class="directory"><div class="directory-heading"><h2 class="directory-title" data-i18n="atlas.directory"></h2><span id="dir-count" class="directory-count"></span></div><div class="directory-tools"><input id="find-project" class="input" type="search" autocomplete="off" data-i18n-attr="placeholder:atlas.find,aria-label:atlas.find"><select id="sort-project" class="select" data-i18n-attr="aria-label:atlas.sort"><option value="default" data-i18n="atlas.indexOrder"></option><option value="az" data-i18n="atlas.az"></option><option value="za" data-i18n="atlas.za"></option></select></div></div>
           <div class="cluster atlas-sync">
             <button id="sync" class="button outline" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#refresh"/></svg><span data-i18n="sync.run"></span></button>
           </div>

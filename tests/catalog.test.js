@@ -33,3 +33,15 @@ test('a malformed catalog is rejected rather than erasing valid entries (CAT-1)'
   assert.equal(normalizeCatalog({ ...catalog, entries: [{ id: 'x', name: '', kind: 'idea' }] }), null);
   assert.equal(normalizeCatalog({ ...catalog, version: 2 }), null);
 });
+test('Calendar upgrades the original portfolio entry and respects edits and removals', () => {
+  const catalog = emptyCatalog();
+  const [calendar] = searchEntries(catalog, 'calendar-2.0');
+  assert.equal(calendar.name, 'Calendar');
+  assert.equal(calendar.repo, 'Gekyzo/calendar');
+  assert.equal(calendar.path, 'personal/calendar-2.0');
+  Object.assign(calendar, { name: calendar.id, summary: 'Calendar prototype', repo: '' });
+  assert.deepEqual(offerSeed(catalog), emptyCatalog());
+  Object.assign(calendar, { name: 'Agenda', summary: 'My agenda', repo: 'user/agenda' });
+  assert.deepEqual(offerSeed(catalog), catalog);
+  assert.deepEqual(searchEntries(offerSeed(removeEntry(catalog, calendar.id)), 'calendar-2.0'), []);
+});

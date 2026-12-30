@@ -8,7 +8,8 @@ from `pwa-template`: no build step and no dependencies.
   (`Gekyzo/pwa-financial-calculator`), Rota (`Gekyzo/pwa-shifts`), Nexus (`Gekyzo/pwa-nexus`),
   Stash (`Gekyzo/pwa-lists`), Landlord
   (`Gekyzo/pwa-landlord`), Tenant (`Gekyzo/pwa-tenant`), LearnSWE (`Gekyzo/pwa-learning-swe`),
-  Routines (`Gekyzo/pwa-training-routines`) and Spinach (`Gekyzo/pwa-foodie`) by default. Add,
+  Routines (`Gekyzo/pwa-training-routines`), Spinach (`Gekyzo/pwa-foodie`) and Calendar
+  (`Gekyzo/calendar`) by default. Add,
   rename or remove projects in Settings.
 - **Roadmap:** the `##` and `###` sections of `ROADMAP.md`, with their `- **Title.** text` items.
 - **Actions:** add an item to a section you pick, edit it, move it to another section, or delete
@@ -18,6 +19,12 @@ from `pwa-template`: no build step and no dependencies.
   another item.
 
 The app changes only the lines of the item it acts on: every other byte of `ROADMAP.md` stays.
+
+## Prototype-first development
+
+Run `npm run prototype` and open [the interactive prototype](http://127.0.0.1:4817/), or open [prototype/index.html](prototype/index.html) directly. It uses simulated data.
+
+Every UX or UI change starts in the prototype. Get explicit user approval of the working preview before changing production, then check the implementation against the approved version. See the [review workflow](AGENTS.md) and [demo scenarios](prototype/README.md).
 
 ## Personal portfolio
 

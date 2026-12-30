@@ -482,7 +482,8 @@ Via: ${version ? `pwa-nexus ${version}` : "pwa-nexus"}`;
     { repo: "Gekyzo/pwa-tenant", label: "Tenant" },
     { repo: "Gekyzo/pwa-learning-swe", label: "LearnSWE" },
     { repo: "Gekyzo/pwa-training-routines", label: "Routines" },
-    { repo: "Gekyzo/pwa-foodie", label: "Spinach" }
+    { repo: "Gekyzo/pwa-foodie", label: "Spinach" },
+    { repo: "Gekyzo/calendar", label: "Calendar" }
   ];
   var FIRST_DEFAULTS = ["Gekyzo/pwa-shopping-list", "Gekyzo/pwa-wardrobe", "Gekyzo/pwa-financial-calculator"];
   var RENAMED = { "gekyzo/shopping-list": "Gekyzo/pwa-shopping-list" };
@@ -1428,7 +1429,7 @@ Via: ${version ? `pwa-nexus ${version}` : "pwa-nexus"}`;
     ["android/last-war", "project", "Android game experiment", "Games"],
     ["android-tasks-dump", "project", "Task capture and Android tooling", "Tasks"],
     ["axionema", "app", "Axionema", "Media"],
-    ["calendar-2.0", "app", "Calendar prototype", "Calendar"],
+    ["calendar-2.0", "app", "Android calendar with project-linked events, reminders and a home screen widget", "Calendar"],
     ["claude-guide", "project", "Claude usage guide", "AI workflow"],
     ["claude-inbox", "project", "Claude capture inbox", "Capture"],
     ["claude-sync", "project", "Claude configuration sync", "AI workflow"],
@@ -1478,6 +1479,7 @@ Via: ${version ? `pwa-nexus ${version}` : "pwa-nexus"}`;
     ["polaris/spinach", "app", "Food roulette", "Food"]
   ];
   var repos = {
+    "calendar-2.0": "Gekyzo/calendar",
     "ai-utils": "Gekyzo/ai-utils",
     "android-tasks-dump": "Gekyzo/loop",
     "axionema": "Gekyzo/axionema",
@@ -1508,7 +1510,7 @@ Via: ${version ? `pwa-nexus ${version}` : "pwa-nexus"}`;
   };
   var SEED_ENTRIES = rows.map(([id, kind, summary, family]) => ({
     id,
-    name: id.split("/").at(-1),
+    name: id === "calendar-2.0" ? "Calendar" : id.split("/").at(-1),
     kind,
     summary,
     family,
@@ -1543,12 +1545,25 @@ Via: ${version ? `pwa-nexus ${version}` : "pwa-nexus"}`;
     if (new Set(entries.map(({ id }) => id)).size !== entries.length) return null;
     return { version: 1, entries, offered: [...new Set(data.offered)] };
   };
-  var offerSeed = (catalog2) => {
-    const offered = new Set(catalog2.offered);
+  var offerSeed = (catalog) => {
+    const offered = new Set(catalog.offered);
+    const entries = catalog.entries.map((entry) => {
+      if (entry.id !== 'calendar-2.0') return entry;
+      const seed = SEED_ENTRIES.find(({ id }) => id === entry.id);
+      const nameTaken = catalog.entries.some((other) => other !== entry && nameKey(other.name) === nameKey(seed.name));
+      const oldSummary = entry.summary === 'Calendar prototype'
+        || entry.summary === 'SEED Calendar for Android with project-linked events, reminders and a home screen widget';
+      return {
+        ...entry,
+        name: entry.name === entry.id && !nameTaken ? seed.name : entry.name,
+        summary: oldSummary ? seed.summary : entry.summary,
+        repo: oldSummary && !entry.repo ? seed.repo : entry.repo,
+      };
+    });
     return {
-      ...catalog2,
-      entries: [...catalog2.entries, ...SEED_ENTRIES.filter(({ id }) => !offered.has(id) && !catalog2.entries.some((e) => e.id === id)).map(copy)],
-      offered: SEED_ENTRIES.map(({ id }) => id)
+      ...catalog,
+      entries: [...entries, ...SEED_ENTRIES.filter(({ id }) => !offered.has(id) && !catalog.entries.some((e) => e.id === id)).map(copy)],
+      offered: SEED_ENTRIES.map(({ id }) => id),
     };
   };
   var findEntry = (catalog2, id) => catalog2.entries.find((entry) => entry.id === id) ?? null;

@@ -17,6 +17,7 @@ const glyphs = [
   'M4 7q7-3 12 2 5-5 12-2v17q-7-3-12 2-5-5-12-2z M16 9v17',
   'M4 14v6m4-10v14m4-7h10m3-7v14m4-10v6',
   'M6 22q-5-16 21-18 2 21-18 20m-3 4 16-17',
+  'M5 7h22v20H5z M10 4v6m12-6v6M5 13h22M11 20l3 3 7-7',
 ];
 export const seedOf = (repo) => {
   const known = DEFAULT_PROJECTS.findIndex((project) => project.repo.toLowerCase() === repo.toLowerCase());
@@ -74,14 +75,4 @@ export const coverOf = (repo) => {
   }
   const image = new Image(); image.setAttribute('class', 'cover'); image.src = coverCache.get(repo); image.alt = '';
   return image;
-};
-export const drawTerrain = (canvas) => {
-  canvas.width = 1000; canvas.height = 420;
-  const ctx = canvas.getContext('2d'); ctx.scale(2, 2);
-  ctx.fillStyle = '#214d40'; ctx.fillRect(0, 0, 500, 210);
-  contours(ctx, 500, 210, 7, '#56806a', .106);
-  ctx.strokeStyle = '#d5f07c'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
-  const points = [[75, 158], [128, 146], [166, 107], [224, 120], [266, 84], [314, 96], [352, 62], [401, 49]];
-  ctx.beginPath(); points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]);
-  for (const index of [0, 3, 7]) { const [x, y] = points[index]; ctx.fillStyle = '#d5f07c'; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke(); }
 };

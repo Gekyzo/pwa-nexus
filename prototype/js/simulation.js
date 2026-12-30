@@ -47,6 +47,7 @@ const AtlasSim = (() => {
     "LearnSWE",
     "Routines",
     "Spinach",
+    "Calendar",
   ];
   const repos = [
     "shopping-list",
@@ -60,7 +61,7 @@ const AtlasSim = (() => {
     "learning-swe",
     "training-routines",
     "foodie",
-  ].map((s) => "Gekyzo/pwa-" + s);
+  ].map((s) => "Gekyzo/pwa-" + s).concat("Gekyzo/calendar");
   const items = [
     ["Pantry inventory", "Shared shopping lists", "Aisle grouping"],
     ["Capsule collections", "Seasonal outfits", "Wardrobe tags"],
@@ -97,6 +98,7 @@ const AtlasSim = (() => {
     const projectRows = repos.map((repo, i) => ({ repo, label: labels[i] }));
     const files = {};
     repos.forEach((repo, i) => {
+      if (repo === "Gekyzo/calendar") return;
       const [a, b, c] = items[i];
       files[repo] = {
         text:

@@ -1093,3 +1093,23 @@ details {
 }
 
 .pager {display:flex;align-items:center;justify-content:space-between;margin:16px 0;color:var(--muted);font-size:13px}
+
+.directory {
+  container-type: inline-size;
+  flex-wrap: wrap;
+}
+.directory .directory-tools {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.directory-tools input { grid-column: 1 / -1; }
+.directory .directory-tools > * { min-width: 0; width: 100%; max-width: none; }
+@container (max-width: 355px) {
+  .directory .directory-tools { grid-template-columns: minmax(0, 1fr); }
+}
+@container (min-width: 540px) {
+  .directory .directory-tools { display: flex; width: auto; }
+  .directory .directory-tools input { width: 145px; }
+  .directory .directory-tools select { width: auto; }
+}

@@ -40,8 +40,7 @@ const AtlasUI = (() => {
   };
   let ctx,
     lastPath = "",
-    routed = false,
-    spot = null;
+    routed = false;
   const pathOf = (ui) =>
     "/" +
     ui.view +
@@ -72,7 +71,8 @@ const AtlasUI = (() => {
   function filter() {
     const list = $("project-list");
     const rows = [...list.children],
-      query = $("find-project").value.toLowerCase().trim(),
+      words = $("find-project").value.toLowerCase().trim().split(/\s+/),
+      suite = $("suite-project").value,
       order = $("sort-project").value;
     if (order !== "default")
       rows.sort(
@@ -86,15 +86,11 @@ const AtlasUI = (() => {
       );
     let count = 0;
     rows.forEach((row) => {
-      row.hidden =
-        !row
-          .querySelector("button")
-          .dataset.repo.toLowerCase()
-          .includes(query) &&
-        !row
-          .querySelector(".project-card-name")
-          .textContent.toLowerCase()
-          .includes(query);
+      const repo = row.querySelector("button").dataset.repo.toLowerCase();
+      const label = row.querySelector(".project-card-name").textContent.toLowerCase();
+      const group = repo === "gekyzo/calendar" ? "orbit" : "none";
+      row.hidden = (suite && suite !== group) ||
+        !words.every((word) => (label + " " + repo).includes(word));
       if (!row.hidden) count++;
       list.append(row);
     });
@@ -143,19 +139,10 @@ const AtlasUI = (() => {
     $("sort-project").options[0].textContent = l
       ? "Orden del índice"
       : "Index order";
-    spot =
-      state.projects.find((p) => p.repo === AtlasSim.repos[0]) ||
-      state.projects[0];
-    $("feature").hidden = !spot;
-    if (spot) {
-      $("spot-name").textContent = spot.label;
-      $("spot-desc").textContent =
-        spot.repo === AtlasSim.repos[0]
-          ? l
-            ? "Listas de compra compartidas y una despensa organizada."
-            : AtlasSim.descriptions[0]
-          : spot.repo;
-    }
+    const suite = $("suite-project");
+    suite.setAttribute("aria-label", l ? "Filtrar por suite" : "Filter by suite");
+    suite.options[0].textContent = l ? "Todas las suites" : "All suites";
+    suite.options[2].textContent = l ? "Sin suite" : "No suite";
     for (const b of document.querySelectorAll(".project-card")) {
       const repo = b.dataset.repo,
         meta = b.querySelector("small"),
@@ -288,7 +275,7 @@ const AtlasUI = (() => {
     ctx = api;
     $("nav-slot").append(document.querySelector(".nav-bar"));
     document.querySelector(".directory-tools").append($("sync"));
-    AtlasArt.hero();
+
     readPath();
     window.addEventListener("popstate", () => {
       readPath();
@@ -296,14 +283,7 @@ const AtlasUI = (() => {
     });
     $("find-project").oninput = filter;
     $("sort-project").onchange = ctx.render;
-    $("spot-open").onclick = () => {
-      if (spot)
-        document
-          .querySelector(
-            '.project-card[data-repo="' + CSS.escape(spot.repo) + '"]',
-          )
-          .click();
-    };
+    $("suite-project").onchange = filter;
     $("review-open").onclick = () => {
       $("review").showModal();
       $("review-theme").value = document.documentElement.dataset.theme;

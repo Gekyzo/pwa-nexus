@@ -6,7 +6,9 @@ Rules of `src/sections.js`, `src/modules.js`, `src/onboarding.js` and the views 
 ## Size classes
 
 The Project Atlas places a labelled rail from 600px and a thumb bar on phones. Its overview is a
-searchable, sortable grid of repositories with local contour covers and a spotlight. A selected
+searchable, sortable grid of repositories with local contour covers. The suite filter combines with search and sorting.
+It defaults to all projects. Orbit includes `Gekyzo/calendar` regardless of casing or display label.
+No suite shows projects without a suite assignment. A selected
 roadmap takes the full content column at every size. Ideas uses the same focused list and detail
 pattern. The safe areas follow LAY-4 of the design system (04-design-system).
 

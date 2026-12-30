@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Orbit</title>
+  <g transform="translate(512 521) scale(.89) rotate(-30)">
+    <mask id="gap" maskUnits="userSpaceOnUse" x="-480" y="-360" width="960" height="720">
+      <rect x="-480" y="-360" width="960" height="720" fill="white"/>
+      <circle cx="315" cy="-213" r="80" fill="black"/>
+    </mask>
+    <g fill="none" stroke-width="64" mask="url(#gap)">
+      <ellipse cy="64" rx="424" ry="223" stroke="#8B5CF6"/>
+      <ellipse cy="-64" rx="424" ry="223" stroke="#4F46E5"/>
+    </g>
+    <circle r="86" fill="#4F46E5"/>
+    <circle cx="315" cy="-213" r="52" fill="#8B5CF6"/>
+  </g>
+</svg>

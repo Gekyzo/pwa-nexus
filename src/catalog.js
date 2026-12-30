@@ -30,9 +30,22 @@ export const normalizeCatalog = (data) => {
 };
 export const offerSeed = (catalog) => {
   const offered = new Set(catalog.offered);
+  const entries = catalog.entries.map((entry) => {
+    if (entry.id !== 'calendar-2.0') return entry;
+    const seed = SEED_ENTRIES.find(({ id }) => id === entry.id);
+    const nameTaken = catalog.entries.some((other) => other !== entry && nameKey(other.name) === nameKey(seed.name));
+    const oldSummary = entry.summary === 'Calendar prototype'
+      || entry.summary === 'SEED Calendar for Android with project-linked events, reminders and a home screen widget';
+    return {
+      ...entry,
+      name: entry.name === entry.id && !nameTaken ? seed.name : entry.name,
+      summary: oldSummary ? seed.summary : entry.summary,
+      repo: oldSummary && !entry.repo ? seed.repo : entry.repo,
+    };
+  });
   return {
     ...catalog,
-    entries: [...catalog.entries, ...SEED_ENTRIES.filter(({ id }) => !offered.has(id) && !catalog.entries.some((e) => e.id === id)).map(copy)],
+    entries: [...entries, ...SEED_ENTRIES.filter(({ id }) => !offered.has(id) && !catalog.entries.some((e) => e.id === id)).map(copy)],
     offered: SEED_ENTRIES.map(({ id }) => id),
   };
 };

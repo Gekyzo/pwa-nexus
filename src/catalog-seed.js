@@ -7,7 +7,7 @@ const rows = [
   ['android/last-war', 'project', 'Android game experiment', 'Games'],
   ['android-tasks-dump', 'project', 'Task capture and Android tooling', 'Tasks'],
   ['axionema', 'app', 'Axionema', 'Media'],
-  ['calendar-2.0', 'app', 'Calendar prototype', 'Calendar'],
+  ['calendar-2.0', 'app', 'Android calendar with project-linked events, reminders and a home screen widget', 'Calendar'],
   ['claude-guide', 'project', 'Claude usage guide', 'AI workflow'],
   ['claude-inbox', 'project', 'Claude capture inbox', 'Capture'],
   ['claude-sync', 'project', 'Claude configuration sync', 'AI workflow'],
@@ -57,6 +57,7 @@ const rows = [
   ['polaris/spinach', 'app', 'Food roulette', 'Food'],
 ];
 const repos = {
+  'calendar-2.0': 'Gekyzo/calendar',
   'ai-utils': 'Gekyzo/ai-utils', 'android-tasks-dump': 'Gekyzo/loop',
   'axionema': 'Gekyzo/axionema', 'claude-guide': 'Gekyzo/claude-guide',
   'claude-inbox': 'Gekyzo/claude-inbox', 'claude-sync': 'Gekyzo/claude-sync',
@@ -75,7 +76,7 @@ const repos = {
 };
 
 export const SEED_ENTRIES = rows.map(([id, kind, summary, family]) => ({
-  id, name: id.split('/').at(-1), kind, summary, family,
+  id, name: id === 'calendar-2.0' ? 'Calendar' : id.split('/').at(-1), kind, summary, family,
   path: ['pwa-landlord', 'pwa-tenant', 'pwa-training-routines'].includes(id) ? ''
     : id.startsWith('polaris/') ? id : `personal/${id}`,
   repo: repos[id] ?? '',

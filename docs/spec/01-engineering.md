@@ -25,7 +25,7 @@
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
 | `src/ui/context.js` | The values that the views share, the toast, `render`, `commit` and `apply` | `projects`, `cache`, `storage`, `i18n`, `onboarding` |
-| `src/ui/atlas-art.js` | Deterministic local contour artwork for project covers and spotlight | `projects` |
+| `src/ui/atlas-art.js` | Deterministic local contour artwork for project covers | `projects` |
 | `src/ui/catalog.js` | The local portfolio screen, pagination and its backup controls | `catalog`, `storage`, `atlas`, `ui/context` |
 | `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
