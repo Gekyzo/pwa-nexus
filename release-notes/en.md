@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.1.24 - 2026-12-30
+
 - Nexus has a new **Horizon** icon on your home screen and in the app.
 
 ## 0.1.23 - 2026-12-29

@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.1.24 - 2026-12-30
+
 - Nexus estrena el icono **Horizon** en la pantalla de inicio y en la aplicación.
 
 ## 0.1.23 - 2026-12-29

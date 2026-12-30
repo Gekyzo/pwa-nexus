@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.1.24 - 2026-12-30
+
 - Use Horizon for Nexus app icons, onboarding and navigation.
 
 ## 0.1.23 - 2026-12-29
