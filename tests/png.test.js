@@ -14,7 +14,7 @@ test('decodePng reads the filters of a PNG from another encoder', () => {
   const { width, height, rgba } = decodePng(readFileSync(new URL('../icons/source.png', import.meta.url)));
   assert.equal(width, height);
   assert.equal(rgba.length, width * height * 4);
-  assert.deepEqual([...rgba.subarray(0, 4)], [255, 255, 255, 255]);
+  assert.deepEqual([...rgba.subarray(0, 4)], [0, 0, 0, 0]);
   assert.deepEqual(decodePng(encodePng(width, rgba)).rgba, rgba);
 });
 
@@ -57,4 +57,24 @@ test('resizeRgba averages with the alpha, so a transparent pixel gives no colour
   const rgba = Buffer.from([0, 0, 0, 0, 255, 0, 0, 255, 0, 0, 0, 0, 255, 0, 0, 255]);
   const out = resizeRgba({ width: 2, height: 2, rgba }, 1);
   assert.deepEqual([...out], [255, 0, 0, 128]);
+});
+
+test('Horizon icons retain the cream sky, orange satellite and olive hill', () => {
+  for (const [file, size] of [['icon-192', 192], ['icon-512', 512], ['logo', 288], ['icon-maskable-512', 512]]) {
+    const { width, height, rgba } = decodePng(readFileSync(new URL(`../icons/${file}.png`, import.meta.url)));
+    assert.equal(width, size);
+    assert.equal(height, size);
+    const maskable = file.includes('maskable');
+    assert.equal(rgba[3], maskable ? 255 : 0);
+    const pixel = (x, y) => {
+      const i = 4 * (Math.floor(y * size) * size + Math.floor(x * size));
+      return [...rgba.subarray(i, i + 4)];
+    };
+    const [red, green, blue] = pixel(0.5, 0.12);
+    assert.ok(red > 220 && green > 200 && blue < green, file);
+    const [r, g] = maskable ? pixel(0.74, 0.30) : pixel(0.82, 0.23);
+    assert.ok(r > 160 && g < 140, file);
+    const [, grass, b] = pixel(0.5, 0.93);
+    assert.ok(grass > b * 1.5, file);
+  }
 });

@@ -784,7 +784,7 @@
      @part atlas-current The active module in the breadcrumb.
      @part atlas-intro The module introduction.
      @part atlas-sync The sync row below directory controls.
-     @part nav-brand-mark The mark in the desktop rail.
+     @part nav-brand-mark The Horizon icon in the header and desktop rail.
      @part nav-status-dot The rail status ornament.
      @example <div class="atlas-topline"><span class="atlas-brand">Nexus</span></div> */
   .atlas-topline {
@@ -800,7 +800,7 @@
   .atlas-topline .atlas-crumb { display: none; align-items: center; gap: var(--space-3); }
   .atlas-current::before { content: '/'; margin-right: var(--space-3); color: var(--muted); }
   .atlas-topline .atlas-crumb b { color: var(--text); font-weight: var(--weight-medium); }
-  .atlas-brand { display: block; margin-right: auto; font-size: var(--atlas-directory-title); font-weight: var(--weight-medium); letter-spacing: -.06em; }
+  .atlas-brand { display: flex; align-items: center; gap: var(--space-2); margin-right: auto; font-size: var(--atlas-directory-title); font-weight: var(--weight-medium); letter-spacing: -.06em; }
   .app-header {
     flex: none;
     margin: 0 var(--atlas-side);
@@ -821,7 +821,8 @@
   .nav-status-dot { width: var(--atlas-dot); height: var(--atlas-dot); border-radius: 50%; background: var(--done); }
   .nav-status-dot[data-status='pending'] { background: var(--warning); }
   .nav-status-dot[data-status='offline'] { background: var(--muted); }
-  .nav-brand-mark { display: grid; place-items: center; width: var(--atlas-mark); height: var(--atlas-mark); border-radius: var(--radius-m); background: var(--primary); color: var(--on-primary); font-size: var(--text-xl); }
+  .nav-brand-mark { width: var(--atlas-mark); height: var(--atlas-mark); }
+  .atlas-brand .nav-brand-mark { width: 1em; height: 1em; }
   @media (min-width: 600px) {
     .nav-bar { width: var(--rail-width); justify-content: flex-start; gap: var(--space-2); padding: var(--space-7) var(--space-3) var(--space-5); background: var(--surface-2); }
     .nav-brand { display: flex; order: -2; align-items: center; gap: var(--space-2); padding: 0 var(--space-2) calc(var(--space-6) * 2); font-size: var(--atlas-brand-size); letter-spacing: -.06em; font-weight: var(--weight-medium); }

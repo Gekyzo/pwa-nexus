@@ -14,7 +14,7 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 - **SW-3** At its install the worker downloads the full shell past the HTTP cache, so the shell is
   never a mix of two deploys. It then takes control at once (`skipWaiting`, `clients.claim`).
 - **SW-4** At its activation the worker deletes each cache that is not the current one or
-  `pwa-nexus-manifest` (SW-13). The cache name is `pwa-nexus-shell-v6`; v4 is the cache of the release notes.
+  `pwa-nexus-manifest` (SW-13). The cache name is `pwa-nexus-shell-v7`; v4 is the cache of the release notes.
 - **SW-5** The worker answers only `GET` requests of its own origin.
 - **SW-6** A request is answered stale-while-revalidate: the cached copy at once, and a fresh copy
   goes into the cache in the background for the next start. The query of the URL is ignored for
@@ -141,10 +141,9 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
   **Install** button of Settings (INS-2). It runs `standalone`, in any orientation, with `id`,
   `start_url` and `scope` `./`.
 - **VER-15** The icons are `icons/icon-192.png`, `icon-512.png` and `icon-maskable-512.png`,
-  written by `npm run icons` from the art of `icons/source.png`: a molecule of four coloured spheres, a large violet one joined to three small ones, on white.
-  The tab shows `icon-192.png`. The art of the maskable icon stays in the safe zone, a circle
-  of radius 0.4 of the side. `icons/logo.png`, 288 px, is the same art with its white background
-  made transparent: the white that touches the edge goes, a white inside the art stays.
+  written by `npm run icons` from the Horizon artwork in `icons/source.png`. The tab, phone header
+  and desktop rail use `icon-192.png`. The maskable icon extends the cream sky and olive hill
+  to the edges and keeps the satellite inside the safe circle. Onboarding uses `icons/logo.png` at 288 px.
 - **VER-16** The installed app and the site in Chrome share one storage. The data of the installed
   app goes away with **Clear site data** and with the uninstall.
 

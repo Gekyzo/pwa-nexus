@@ -6,8 +6,6 @@ export default {
   'nav.projects': 'Projects',
   'nav.ideas': 'Ideas',
   'atlas.workspace': 'Workspace',
-  'atlas.brand': '⌁ Nexus.',
-  'atlas.mark': '⌁',
   'atlas.name': 'Nexus.',
   'atlas.personal': 'Personal workspace',
   'atlas.spotlight': 'Project spotlight',

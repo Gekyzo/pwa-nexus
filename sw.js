@@ -1,4 +1,4 @@
-const CACHE = 'pwa-nexus-shell-v6';
+const CACHE = 'pwa-nexus-shell-v7';
 
 const SHELL = [
   './',
